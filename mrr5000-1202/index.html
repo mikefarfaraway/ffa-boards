@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>연말 MRR $5,000 달성 플랜</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="컨버전 개선이 가장 큰 레버, 광고 플랫폼·지역 확대로 목표선을 넘습니다. 12/31 예상 MRR과 할 일, 광고 의사결정 벤치마크, 12월 타임라인.">
+<meta name="description" content="컨버전 개선이 가장 큰 레버, 광고 플랫폼·지역 확대로 목표선을 넘습니다. 12/31 예상 MRR과 할 일, 광고 의사결정 벤치마크.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="연말 MRR $5,000 달성 플랜">
-<meta property="og:description" content="컨버전 개선이 가장 큰 레버, 광고 플랫폼·지역 확대로 목표선을 넘습니다. 12/31 예상 MRR, 할 일, 의사결정 벤치마크, 12월 타임라인.">
+<meta property="og:description" content="컨버전 개선이 가장 큰 레버, 광고 플랫폼·지역 확대로 목표선을 넘습니다. 12/31 예상 MRR, 할 일, 의사결정 벤치마크.">
 <meta property="og:url" content="https://mikefarfaraway.github.io/ffa-boards/mrr5000-1202/">
 <meta property="og:image" content="https://mikefarfaraway.github.io/ffa-boards/mrr5000-1202/og.png">
 <meta property="og:image:width" content="1200">
@@ -236,14 +236,6 @@ footer{font-size:13px;color:var(--ink2);margin-top:24px}
   <p class="foot">체험 1건당 광고비 = 늘린 광고비 ÷ 늘어난 체험 수(증액 전후 1주 비교). 컨버전2가 30%로 오르면 본전 선은 약 8,200원, 35%면 약 9,500원으로 올라가 여유가 생깁니다. 이 기준은 위클리마다 최신 데이터로 다시 계산합니다. 한국·일본 표시는 11/17 기준치이고 최근 실제 값은 아직 확인하지 않았습니다.</p>
 </section>
 
-<!-- 5 -->
-<section>
-  <h2>12월 타임라인</h2>
-  <p class="sub">무엇이 언제 돌아가는지 한눈에 봅니다. 막대에 마우스를 올리면 설명이 나옵니다.</p>
-  <div class="tl" id="tl"></div>
-  <div class="legend"><span><i style="background:var(--ink2)"></i>이미 진행 중</span><span><i style="background:var(--blue)"></i>진행 예정</span><span><i style="background:var(--blue-l)"></i>조건부(체험 1건당 6,000원 안쪽일 때)</span><span><i style="background:var(--ink);transform:rotate(45deg) scale(.8)"></i>판단·점검 날</span></div>
-</section>
-
 <details>
   <summary>할 일 전체 목록 (제품, 마케팅)</summary>
   <table>
@@ -354,33 +346,6 @@ footer{font-size:13px;color:var(--ink2);margin-top:24px}
   var sc=document.getElementById('scale');
   [[5200,'한국<br>5,200원'],[6300,'일본<br>6,300원']].forEach(function(p){var d=document.createElement('div');d.className='pin';d.style.left=((p[0]-SMIN)/(SMAX-SMIN)*100)+'%';d.innerHTML=p[1];sc.appendChild(d);});
 
-
-  /* 5. 타임라인 */
-  function pos(d){return ((d-1)/31*100);}
-  var rows=[
-    {g:'제품'},
-    {l:'컨버전 개선 실험',s:'하드 페이월 1차 → 하드 vs 소프트 2차',bars:[[1,5,'var(--ink2)'],[5,16,'var(--blue)']],ms:[[4.5,'1차 판단'],[16,'2차 판단']],d:'1차는 그룹별 체험 100건이 쌓이는 12/4~5에 판단. 이어서 하드 vs 소프트 페이월을 더 극단적으로 비교하는 2차를 약 10일.'},
-    {l:'체험 직후 해지 줄이기',s:'컨버전2 방어',bars:[[5,32,'var(--blue)']],d:'하드 페이월이 아닌 그룹도 체험 10분 안 해지가 6%에서 17%로 늘었습니다. 11/18 빌드 쪽 원인을 확인하고 고칩니다.'},
-    {l:'가격 인상 테스트',s:'20~30% 인상',bars:[[20,32,'var(--blue)']],d:'2차 실험이 끝난 뒤 12/20 전후 시작. 1월까지 이어서 판단.'},
-    {g:'마케팅'},
-    {l:'퍼포먼스 광고 2배',s:'한국·일본, 하루 14만 원',bars:[[1,32,'var(--ink2)']],d:'11/26부터 적용 완료. 12월 내내 유지.'},
-    {l:'퍼포먼스 광고 확대',s:'안드로이드·영미권',bars:[[3,7,'var(--blue)'],[7,32,'var(--blue-l)']],ms:[[3,'18만 원'],[7,'판단']],tight:1,d:'12/3 하루 18만 원으로 한 단계. 12/7 늘린 몫의 체험 단가를 보고 6,000원 안쪽이면 안드로이드·영미권으로 넓혀 20만 원까지.'},
-    {l:'한국 크리에이터 광고',s:'소개 매거진, X 포스팅',bars:[[1,15,'var(--blue)']],ms:[[15,'게시']],d:'섭외 후 12/15 전에 게시해야 연내 효과가 있습니다.'},
-    {l:'Owned Media',s:'Threads·X, IG·TT',bars:[[1,32,'var(--blue)']],d:'12/1부터 적극 테스트. 매주 게시 수와 오가닉 온보딩을 확인합니다.'},
-    {g:'점검'},
-    {l:'MRR 점검',s:'위클리 싱크',ms:[[10,'중간 $3.25~3.4k'],[31,'12/31']],d:'12/10 위클리에서 실제 MRR이 $3,250~3,400 근처인지, 12/31에 최종 확인.'}
-  ];
-  var hd='<div></div><div class="hd">';[[1,'start'],[7],[14],[21],[28,'','wide'],[31,'end']].forEach(function(d){var p=pos(d[0])+100/62;var tr=d[1]==='start'?'translateX(-'+(100/62)+'%);left:0':d[1]==='end'?'translateX(-100%)':'';hd+='<span class="'+(d[2]||'')+'" style="left:'+(d[1]==='end'?100:p)+'%;'+(d[1]==='start'?'left:0;transform:none':d[1]==='end'?'transform:translateX(-100%)':'')+'">12/'+d[0]+'</span>';});hd+='</div>';
-  var tlh=hd;
-  rows.forEach(function(r,i){
-    if(r.g){tlh+='<div class="grp">'+r.g+'</div>';return;}
-    var t='<div class="vl" style="left:'+pos(10.5)+'%"></div>';
-    (r.bars||[]).forEach(function(b){t+='<div class="b" data-i="'+i+'" style="left:'+pos(b[0])+'%;width:'+(pos(b[1])-pos(b[0]))+'%;background:'+b[2]+'"></div>';});
-    (r.ms||[]).forEach(function(m){var p=Math.min(pos(m[0]+.5),98.5);t+='<div class="m" data-i="'+i+'" style="left:'+p+'%"></div><div class="ml'+(r.tight?' tight':'')+'" style="left:'+p+'%;'+(p>90?'transform:translateX(-100%)':'')+'">'+m[1]+'</div>';});
-    tlh+='<div class="lab">'+r.l+'<small>'+r.s+'</small></div><div class="trk">'+t+'</div>';
-  });
-  var tl=document.getElementById('tl');tl.innerHTML=tlh;
-  tl.querySelectorAll('.b,.m').forEach(function(el){var r=rows[+el.dataset.i];bindTip(el,'<div class="t">'+r.l+'</div><div>'+r.d+'</div>');});
 
   /* 2. 선 그래프 */
   var SER=[
