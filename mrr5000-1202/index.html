@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연말 MRR $5,000 달성 플랜</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="컨버전 개선이 가장 큰 레버, 광고 플랫폼·지역 확대로 목표선을 넘습니다. 12/31 예상 MRR과 할 일, 광고 의사결정 벤치마크, 12월 타임라인.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="연말 MRR $5,000 달성 플랜">
+<meta property="og:description" content="컨버전 개선이 가장 큰 레버, 광고 플랫폼·지역 확대로 목표선을 넘습니다. 12/31 예상 MRR, 할 일, 의사결정 벤치마크, 12월 타임라인.">
+<meta property="og:url" content="https://mikefarfaraway.github.io/ffa-boards/mrr5000-1202/">
+<meta property="og:image" content="https://mikefarfaraway.github.io/ffa-boards/mrr5000-1202/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mikefarfaraway.github.io/ffa-boards/mrr5000-1202/og.png">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --plane:#f7f7f6; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+  --blue:#257de0; --blue-l:#9dc8f7; --orange:#f47230; --violet:#6a4ce2; --base:#c9c9c9; --total:#191919;
+  --good:#0aac23; --good-l:#bfe6c5; --warn:#fbb315; --crit:#dc3c3d;
+  --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --bg:#191919; --plane:#111111; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+  --blue:#338ced; --blue-l:#1b64be; --orange:#e76624; --violet:#9887ef; --base:#555555; --total:#efefef;
+  --good-l:#1f4d27;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plane);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto;padding:48px 20px 80px}
+.tnum{font-variant-numeric:tabular-nums}
+.muted{color:var(--ink2)}
+.kicker{font-size:14px;font-weight:600;color:var(--ink2);margin:0 0 8px}
+h1{font-size:34px;line-height:1.3;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.subtitle{font-size:20px;font-weight:600;color:var(--blue);margin:0 0 14px}
+.hero{font-size:30px;line-height:1.35;font-weight:700;letter-spacing:-.02em;margin:0 0 14px}
+.hero em{font-style:normal;color:var(--blue)}
+.lead{font-size:17px;color:var(--ink2);margin:0 0 36px;max-width:680px}
+section{background:var(--bg);border-radius:12px;padding:28px 28px 24px;margin:0 0 20px}
+h2{font-size:20px;line-height:1.4;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--ink2);font-size:15px;margin:0 0 22px}
+.foot{color:var(--ink2);font-size:13px;margin:16px 0 0}
+
+/* 공통 툴팁 */
+#tip{position:fixed;z-index:10;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--grid);box-shadow:0 4px 16px rgba(0,0,0,.12);border-radius:8px;padding:9px 12px;font-size:13px;line-height:1.5;max-width:280px;opacity:0;transition:opacity .08s}
+#tip .t{font-weight:600;margin-bottom:2px}
+#tip .row{display:flex;justify-content:space-between;gap:16px}
+#tip .row b{font-variant-numeric:tabular-nums}
+
+/* 1. 워터폴 */
+.wf{display:grid;grid-template-columns:270px 1fr 70px;row-gap:12px;column-gap:14px;align-items:center}
+.wf .lab{font-size:15px;line-height:1.3}
+.wf .lab small{display:block;color:var(--ink2);font-size:12.5px;line-height:1.4;margin-top:1px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;color:#fff;background:var(--good);border-radius:4px;padding:0 6px;margin-left:4px;vertical-align:1px;line-height:1.6}
+.wf .row-gap{grid-column:1/-1;height:4px}
+.wf .trk{position:relative;height:26px}
+.wf .bar{position:absolute;top:0;height:100%;border-radius:4px;cursor:default}
+.wf .val{font-size:15px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.wf .wf-grp{grid-column:1/-1;font-weight:700;font-size:15px;padding-top:12px;margin-top:2px;border-top:1px solid var(--grid)}
+.wf .wf-grp small{font-weight:400;color:var(--ink2);font-size:13px;margin-left:8px}
+.wf .sep{grid-column:1/-1;height:1px;background:var(--grid);margin:6px 0}
+.wf .row-total .lab{font-weight:700}
+.wf .goal{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--ink);pointer-events:none}
+.wf-wrap{position:relative}
+.goal-lab{font-size:12.5px;font-weight:600;margin:0 0 6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink2);margin:18px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+
+/* 2. 선 그래프 */
+#line{display:block;width:100%}
+#line text{font-family:var(--sans);font-size:12px;fill:var(--ink2)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--ink2);margin:0 0 8px}
+.keys i{display:inline-block;width:16px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+
+/* 3. 돈 비교 */
+.money{display:grid;grid-template-columns:150px 1fr 90px;row-gap:10px;column-gap:14px;align-items:center}
+.money .lab{font-size:15px;line-height:1.3}
+.money .lab small{display:block;color:var(--ink2);font-size:12.5px}
+.money .trk{height:30px;position:relative}
+.money .bar{position:absolute;left:0;top:0;height:100%;border-radius:0 4px 4px 0}
+.money .val{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.callout{display:flex;gap:10px;align-items:baseline;margin:20px 0 0;padding:14px 16px;background:var(--plane);border-radius:8px;font-size:15px}
+.callout b{white-space:nowrap}
+
+/* 4. 신호등 */
+.scale{position:relative;margin:64px 0 8px}
+.zones{display:flex;height:40px;border-radius:6px;overflow:hidden;gap:2px}
+.zone{position:relative;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;text-align:center;line-height:1.2;padding:0 4px}
+.zone.z1{background:var(--good)}
+.zone.z2{background:var(--good-l);color:var(--ink)}
+.zone.z3{background:var(--warn);color:#0b0b0b}
+.zone.z4{background:var(--crit)}
+.ticks{position:relative;height:20px;font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.pin{position:absolute;bottom:48px;transform:translateX(-50%);text-align:center;font-size:12.5px;line-height:1.25;white-space:nowrap}
+.pin::after{content:"";display:block;width:2px;height:10px;background:var(--ink);margin:3px auto 0}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0 0}
+.rule{padding:14px 16px;background:var(--plane);border-radius:8px;font-size:15px}
+.rule b{display:block;font-size:16px;margin-bottom:2px}
+
+/* 5. 할 일 */
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.person{background:var(--plane);border-radius:8px;padding:16px}
+.person h3{margin:0 0 8px;font-size:16px}
+.person ul{margin:0;padding:0;list-style:none;font-size:14.5px}
+.person li{padding:7px 0;border-top:1px solid var(--grid);line-height:1.45}
+.person li:first-child{border-top:none;padding-top:0}
+.person li span{display:block;color:var(--ink2);font-size:13px}
+
+/* 6. 일정 */
+.weeks{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;border-radius:8px;overflow:hidden}
+.wk{background:var(--plane);padding:12px 12px 14px;font-size:14px;line-height:1.45}
+.wk b{display:block;font-size:13px;color:var(--ink2);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.wk.now{background:var(--blue);color:#fff}
+.wk.now b{color:#fff;opacity:.85}
+.wk p{margin:0 0 6px}
+
+.tl{display:grid;grid-template-columns:200px 1fr;row-gap:0;column-gap:14px;align-items:stretch}
+.tl .lab{font-size:14.5px;line-height:1.3;padding:9px 0;border-top:1px solid var(--grid)}
+.tl .lab small{display:block;color:var(--ink2);font-size:12px}
+.tl .trk{position:relative;border-top:1px solid var(--grid);min-height:46px}
+.tl .hd{font-size:12px;color:var(--ink2);position:relative;height:22px}
+.tl .hd span{position:absolute;transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl .grp{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--ink2);padding:14px 0 4px}
+.tl .b{position:absolute;top:50%;height:14px;margin-top:-7px;border-radius:4px}
+.tl .m{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--ink);transform:rotate(45deg);border-radius:2px}
+.tl .ml{position:absolute;top:50%;margin-top:7px;font-size:11.5px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.tl .vl{position:absolute;top:0;bottom:0;border-left:1px dashed var(--axis);pointer-events:none}
+.tl .b,.tl .m{cursor:default}
+.cv{display:grid;grid-template-columns:190px 1fr;row-gap:16px;column-gap:14px;align-items:center}
+.cv .lab{font-size:15px;line-height:1.35;font-weight:600}
+.cv .lab small{display:block;font-weight:400;color:var(--ink2);font-size:12.5px}
+.cv .pair{position:relative;display:flex;flex-direction:column;gap:4px;padding:2px 0}
+.cv .br{position:relative;height:22px}
+.cv .br .bar{position:absolute;left:0;top:0;height:100%;border-radius:0 4px 4px 0}
+.cv .br .bar span{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cv .goal{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--ink);pointer-events:none;z-index:1;opacity:.7}
+.cv .row-hl .lab{color:var(--blue)}
+.cv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 0}
+.cv-stats div{background:var(--plane);border-radius:8px;padding:14px 16px}
+.cv-stats b{display:block;font-size:24px;line-height:1.3;letter-spacing:-.01em}
+.cv-stats span{font-size:13.5px;color:var(--ink2);line-height:1.45;display:block;margin-top:2px}
+.pts{margin:0 0 20px;padding-left:18px;font-size:15px;color:var(--ink2);line-height:1.7}
+.pts b{color:var(--ink)}
+details{background:var(--bg);border-radius:12px;padding:18px 28px;margin:0 0 12px}
+summary{cursor:pointer;font-weight:600;font-size:16px}
+details[open] summary{margin-bottom:12px}
+details table{width:100%;border-collapse:collapse;font-size:14.5px}
+details th{text-align:left;font-size:13px;color:var(--ink2);font-weight:600;padding:6px 10px 6px 0;border-bottom:1px solid var(--axis)}
+details td{padding:9px 10px 9px 0;border-bottom:1px solid var(--grid);vertical-align:top}
+details td.r,details th.r{text-align:right;white-space:nowrap;padding-right:0}
+details ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink2)}
+details li{margin-bottom:6px}
+footer{font-size:13px;color:var(--ink2);margin-top:24px}
+
+@media (max-width:680px){
+  main{padding:28px 12px 60px}
+  h1{font-size:26px}
+  .subtitle{font-size:17px}
+  .lead{font-size:15.5px}
+  section{padding:20px 16px 18px}
+  details{padding:16px}
+  .wf{grid-template-columns:150px 1fr 50px;column-gap:8px}
+  .wf .lab{font-size:13.5px}
+  .wf .val{font-size:13.5px}
+  .money{grid-template-columns:96px 1fr 70px;column-gap:8px}
+  .money .lab{font-size:13.5px}
+  .rules,.cv-stats{grid-template-columns:1fr}
+  .cv{grid-template-columns:100px 1fr;column-gap:8px}
+  .cv .lab{font-size:13.5px}
+  .tl{grid-template-columns:104px 1fr;column-gap:8px}
+  .tl .lab{font-size:13px}
+  .tl .lab small{display:none}
+  .tl .ml{font-size:10.5px}
+  .tl .ml.tight,.tl .hd .wide{display:none}
+  .weeks{grid-template-columns:1fr}
+  .zone{font-size:11px}
+  .pin{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">12월 2일 기준 · FFA 관제탑</p>
+<h1>연말 MRR $5,000 달성 플랜</h1>
+<p class="subtitle">컨버전 개선과 광고 플랫폼·지역 확대, 둘 다 해야 닿습니다</p>
+<p class="lead">컨버전1(설치→체험)을 12%, 컨버전2(체험→결제)를 30%로 올리고, 광고를 안드로이드·영미권으로 넓혀 하루 20만 원까지 쓰면 12/31 MRR은 약 $5,020입니다. 광고를 지금(하루 14만 원)대로 두면 약 $4,510에 그칩니다. 컨버전1 15%, 컨버전2 35%까지 가면 약 $5,910까지 오릅니다.</p>
+
+<!-- 1 -->
+<section>
+  <h2>무엇으로 $5,000을 채우나</h2>
+  <p class="sub">아무것도 안 해도 $3,170까지는 갑니다. 그 위에 할 일이 하나씩 쌓입니다. 막대에 마우스를 올리면 자세한 설명이 나옵니다.</p>
+  <div class="wf-wrap"><div class="wf" id="wf"></div></div>
+  <div class="legend"><span><i style="background:var(--base)"></i>그냥 두어도 되는 몫</span><span><i style="background:var(--blue)"></i>지금 계획에 들어간 일</span><span><i style="background:var(--blue-l)"></i>광고 플랫폼·지역 확대</span><span><i style="background:var(--total)"></i>합계</span></div>
+  <p class="foot">모든 숫자는 Claude 추정입니다. 11/20 MRR $2,678(RevenueCat)에서 출발했습니다.</p>
+</section>
+
+<!-- 2 -->
+<section>
+  <h2>12/31까지 이렇게 올라가야 합니다</h2>
+  <ul class="pts">
+    <li><b>컨버전 개선이 가장 큰 레버</b>: 같은 광고비에서 컨버전만 15%·35%로 올리면 <b>+$890</b></li>
+    <li>실선 2·3번은 컨버전 12%·30% 기준</li>
+    <li>12/10 점검: 실제 MRR <b>$3,250~3,350</b>이면 계획대로</li>
+  </ul>
+  <div class="keys"><span><i style="border-color:var(--base)"></i>현 상태 유지 (광고 하루 7만 원, 지금 컨버전)</span><span><i style="border-color:var(--orange)"></i>광고 예산 증액 (하루 14만 원)</span><span><i style="border-color:var(--blue)"></i>광고 플랫폼·지역 확대 (하루 20만 원)</span><span><i style="border-color:var(--violet);border-top-style:dashed"></i>+ 컨버전 목표 달성 (컨버전1 15%, 컨버전2 35%)</span><span><i style="border-color:var(--ink);border-top-style:dashed"></i>목표 $5,000</span></div>
+  <div id="lineBox"><svg id="line" role="img" aria-label="11/20부터 12/31까지 예상 MRR"></svg></div>
+</section>
+
+<!-- 3 -->
+<section>
+  <h2>얼마까지 써도 되나 (광고를 늘려도 손해 보지 않는가)</h2>
+  <p class="sub">광고를 안드로이드·영미권으로 넓혀 하루 14만 원에서 20만 원으로 올리는 경우(12/3 18만 원, 12/7부터 20만 원)입니다. 쓴 돈은 바로 나가고, 구독료로 1년에 걸쳐 돌아옵니다. 컨버전 개선 전제(컨버전1 12%, 컨버전2 30%) 기준입니다.</p>
+  <div class="money" id="money"></div>
+  <div class="callout"><b>결론</b><span>12월 한 달만 봐도 광고비를 넘게 회수하고, 1년이면 약 140만 원이 남습니다. 구독자는 약 112명 늘고 12/31 MRR은 $510 오릅니다. 컨버전이 지금 그대로여도 1년 기준 약 60만 원이 남아 손해는 아닙니다.</span></div>
+</section>
+
+<!-- 4 -->
+<section>
+  <h2>의사결정 벤치마크: 체험 1건당 6,000원을 넘지 않도록 한다</h2>
+  <p class="sub">늘린 광고비로 얻은 체험 1건이 얼마였는지를 봅니다. 늘린 광고비를 늘어난 체험 수로 나누고, 증액 전 1주와 후 1주를 비교합니다.</p>
+  <div class="scale" id="scale">
+    <div class="zones" id="zones"></div>
+    <div class="ticks" id="ticks"></div>
+  </div>
+  <div class="rules">
+    <div class="rule"><b>6,000원 안쪽이면 계속 늘린다</b>벤치마크입니다. 지금 컨버전에서도 1년이면 남습니다.</div>
+    <div class="rule"><b>7,000원을 넘으면 멈춘다</b>지금 컨버전2(26%)에서 1년 기준 본전입니다. 넘으면 새 소재부터 바꿉니다.</div>
+  </div>
+  <p class="foot">체험 1건당 광고비 = 늘린 광고비 ÷ 늘어난 체험 수(증액 전후 1주 비교). 컨버전2가 30%로 오르면 본전 선은 약 8,200원, 35%면 약 9,500원으로 올라가 여유가 생깁니다. 이 기준은 위클리마다 최신 데이터로 다시 계산합니다. 한국·일본 표시는 11/17 기준치이고 최근 실제 값은 아직 확인하지 않았습니다.</p>
+</section>
+
+<!-- 5 -->
+<section>
+  <h2>12월 타임라인</h2>
+  <p class="sub">무엇이 언제 돌아가는지 한눈에 봅니다. 막대에 마우스를 올리면 설명이 나옵니다.</p>
+  <div class="tl" id="tl"></div>
+  <div class="legend"><span><i style="background:var(--ink2)"></i>이미 진행 중</span><span><i style="background:var(--blue)"></i>진행 예정</span><span><i style="background:var(--blue-l)"></i>조건부(체험 1건당 6,000원 안쪽일 때)</span><span><i style="background:var(--ink);transform:rotate(45deg) scale(.8)"></i>판단·점검 날</span></div>
+</section>
+
+<details>
+  <summary>할 일 전체 목록 (제품, 마케팅)</summary>
+  <table>
+    <thead><tr><th>할 일</th><th>담당</th><th class="r">12/31 기여</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>제품</b> (사용자 경험을 고쳐 컨버전1·컨버전2 올리기, 실험은 한 번에 하나씩)</td></tr>
+      <tr><td>컨버전 개선: 컨버전1 12%, 컨버전2 30%를 12/15까지 (하드 페이월 결과 적용, 하드 vs 소프트 2차, 체험 직후 해지 줄이기)</td><td>재석, 재진</td><td class="r">+$450</td></tr>
+      <tr><td>가격 20~30% 인상 테스트 (12/20 전후 시작)</td><td>재석, 재진</td><td class="r">+$90</td></tr>
+      <tr><td>한국 가격 동의 만료 해결</td><td class="muted">보류</td><td class="r muted">0</td></tr>
+      <tr><td colspan="3"><b>마케팅</b> (효율을 지키며 채널과 타깃 넓히기)</td></tr>
+      <tr><td>퍼포먼스 광고 2배 (한국·일본 하루 14만 원, 11/26 적용 완료)</td><td>Mike</td><td class="r">+$500</td></tr>
+      <tr><td>Owned Media: Threads·X, IG·TT, 크리에이터 본인 계정. 12월 오가닉 온보딩 약 2,000명 추가</td><td>전원</td><td class="r">+$300 목표</td></tr>
+      <tr><td>광고 플랫폼·지역 확대: 안드로이드·영미권, 하루 20만 원까지 (12/3 18만 원, 12/7부터 벤치마크대로)</td><td>Mike</td><td class="r">+$510</td></tr>
+      <tr><td>한국 크리에이터 광고 몇 건 (12/15 전 게시)</td><td>Mike</td><td class="r muted">계산 안 함</td></tr>
+    </tbody>
+  </table>
+</details>
+
+<details>
+  <summary>지금까지 정한 것</summary>
+  <table><tbody>
+    <tr><td class="tnum muted" style="width:56px">11/25</td><td>목표 확정: 12/31 MRR $5,000. 큰 전략은 컨버전 고도화, Owned Media, 국가·플랫폼 확장.</td></tr>
+    <tr><td class="tnum muted">11/26</td><td>한국·일본 광고 하루 예산 7.1만 원에서 14.2만 원으로.</td></tr>
+    <tr><td class="tnum muted">12/1</td><td>실험 순서: 하드 페이월 1차, 하드 vs 소프트 2차, 그다음 가격 테스트.</td></tr>
+    <tr><td class="tnum muted">12/1</td><td>한국 가격 동의 만료 해결은 보류.</td></tr>
+    <tr><td class="tnum muted">12/1</td><td>광고를 더 늘려서라도 $5,000 달성. 한국 크리에이터 광고 몇 건 집행.</td></tr>
+    <tr><td class="tnum muted">12/1</td><td>큰 묶음을 제품(컨버전1·컨버전2 개선)과 마케팅(효율 유지하며 채널·타깃 확대) 두 가지로 정리. 컨버전2 하락은 하드 페이월이 큰 원인이라 "컨버전2 회복"과 "컨버전1 개선"을 "페이월 개선" 하나로 합침.</td></tr>
+    <tr><td class="tnum muted">12/2</td><td>컨버전 개선 전제는 컨버전1 12%, 컨버전2 30%(15%·35%는 잘 됐을 때, 1월까지 목표). 광고 확대는 하루 20만 원. 체험 1건당 6,000원을 의사결정 벤치마크로.</td></tr>
+    <tr><td class="tnum muted">12/1</td><td>결제 유예 기간 개선은 당장 하지 않음.</td></tr>
+    <tr><td class="tnum muted">12/1</td><td>Owned Media는 적극 테스트 채널, 연내 목표 +$300.</td></tr>
+    <tr><td class="tnum muted">12/1</td><td>광고 증액 멈춤 기준: 늘린 몫의 체험 단가 6,000원 목표, 7,000원 넘으면 중단. 본전 선은 항상 최신 데이터로 계산(예전 일본 1.15만 원 기준은 폐기).</td></tr>
+  </tbody></table>
+</details>
+
+<details>
+  <summary>계산 방법과 출처</summary>
+  <ul>
+    <li>출발점: 11/20 MRR $2,678, 유료 628명(RevenueCat 기준 팀 공유값). 오늘 MRR은 RevenueCat 접근이 없어 확인하지 못했고, 그래프의 11/20~12/1 구간도 추정입니다.</li>
+    <li>구독: 월간 평균 $5.0, 연간 $39.5, 새 결제 중 월간 71%(Mixpanel 10/26~11/24). 기존 월간 구독은 12/31까지 65%가 남고, 새 월간 구독은 첫 갱신에서 64%가 남는다고 봤습니다(FFA 격납고 11/25).</li>
+    <li>지금 컨버전: 컨버전1 9.5%(최근 2주, Mixpanel 실험 노출 후 3일 안 체험), 컨버전2 26%. 컨버전 개선은 12/5부터 12/15까지 컨버전1 12%, 컨버전2 30%로 단계적으로 오른다고 봤습니다(설치당 결제 약 1.5배). 참고로 핵심 지표 현황판 기준(설치 = intro_completed) 11/19~25 값은 컨버전1 10.8%, 컨버전2 28.6%입니다.</li>
+    <li>컨버전 개선 정도에 따른 12/31 MRR(광고 14만 원 / 20만 원): 12%·30%면 $4,510 / $5,020. 15%·35%면 $5,200 / $5,910. 지금 그대로면 $4,030 / $4,410.</li>
+    <li>광고: 지금 컨버전에서 체험 1건당 5,200원. 컨버전1이 오르면 같은 광고비로 체험이 그만큼 늘어난다고 봤습니다. 예산을 늘리면 단가가 오를 수 있어 낙관적인 쪽입니다.</li>
+    <li>손익: 1달러 1,450원, 스토어 수수료 15%, 월간 구독자는 1년에 평균 3개월 결제한다고 가정(첫 갱신율 64%만 실제 값). 구독자 1명이 1년간 남기는 돈 약 $19. AI 서버비는 넣지 않았습니다.</li>
+    <li>업계 숫자는 RevenueCat State of Subscription Apps 2026만 썼습니다.</li>
+  </ul>
+</details>
+
+<footer>FFA 관제탑 · Claude 작성 · 17판, 2026-12-02 11:50 KST · 경위는 FFA 격납고 "연말 MRR $5,000 목표" 행</footer>
+</main>
+<div id="tip"></div>
+
+<script>
+(function(){
+  var tip=document.getElementById('tip');
+  function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;moveTip(e);}
+  function moveTip(e){var p=e.touches?e.touches[0]:e;var w=tip.offsetWidth,h=tip.offsetHeight;var x=p.clientX+14,y=p.clientY-h-12;if(x+w>innerWidth-8)x=p.clientX-w-14;if(x<8)x=8;if(y<8)y=p.clientY+18;tip.style.left=x+'px';tip.style.top=y+'px';}
+  function hideTip(){tip.style.opacity=0;}
+  function bindTip(el,html){el.addEventListener('mouseenter',function(e){showTip(e,html)});el.addEventListener('mousemove',moveTip);el.addEventListener('mouseleave',hideTip);el.addEventListener('touchstart',function(e){showTip(e,html)},{passive:true});}
+  document.addEventListener('touchstart',function(e){if(!e.target.closest('.bar,.hit,.b,.m'))hideTip();},{passive:true});
+  function usd(v){return '$'+Math.round(v).toLocaleString('en-US');}
+
+  /* 1. 워터폴 */
+  var MAX=6300;
+  var steps=[
+    {l:'아무것도 안 하면',s:'광고 하루 7만 원, 지금 컨버전 그대로',v:3170,c:'var(--base)',d:'광고 하루 7만 원, 컨버전1 9.5%, 컨버전2 26%가 그대로일 때. 기존 월간 구독자 일부는 해지됩니다.'},
+    {g:'제품',gs:'사용자 경험을 고쳐 컨버전1·컨버전2 올리기'},
+    {l:'+ 컨버전 개선',s:'컨버전1 9.5% → 12%, 컨버전2 26% → 30% · 12/5~15에 단계적으로',v:450,c:'var(--blue)',d:'하드 페이월 결과 적용, 하드 vs 소프트 2차, 체험 직후 해지 줄이기 등으로 12/15까지 목표치에 닿는다고 가정. 설치당 결제가 약 1.5배가 됩니다. 컨버전1 15%, 컨버전2 35%까지 가면 기여는 약 +$1,090.'},
+    {l:'+ 가격 인상 테스트',s:'구독 가격 20~30% 올려 보기 · 12/20 전후',v:90,c:'var(--blue)',d:'새 구독자 절반에게 25% 비싼 가격을 보여 준다고 가정. 늦게 시작해서 연내 효과는 작습니다.'},
+    {g:'마케팅',gs:'효율을 지키며 채널과 타깃 넓히기'},
+    {l:'+ 퍼포먼스 광고 2배',done:1,s:'한국·일본 메타 광고 하루 7만 → 14만 원 · 11/26부터',v:500,c:'var(--blue)',d:'이미 적용 완료. 11/26부터 한국·일본 광고 예산 2배.'},
+    {l:'+ Owned Media',s:'Threads·X, IG·TT 콘텐츠로 무료 유입 늘리기 · 12/1부터',v:300,c:'var(--blue)',d:'12월 오가닉 온보딩 약 2,000명 추가가 목표. 한국 11/16처럼 하루 531명 들어오는 날이 4~5번이면 됩니다.'},
+    {t:1,l:'지금 계획 합계',v:4510,c:'var(--total)',d:'광고를 하루 14만 원으로 두면 12/31에 이 정도. 목표까지 $490 부족.'},
+    {l:'+ 광고 플랫폼·지역 확대',s:'안드로이드·영미권으로 넓혀 하루 20만 원까지 · 12/7부터',v:510,c:'var(--blue-l)',d:'한국·일본 iOS 밖으로 넓힙니다. 체험 1건당 6,000원을 넘지 않을 때만 계속. 목표까지 남는 몫을 채웁니다.'},
+    {t:1,l:'광고 확대까지',v:5020,c:'var(--total)',d:'목표 $5,000을 겨우 넘습니다. 여유가 작아 체험 1건당 광고비 관리가 중요합니다.'}
+    ];
+  var wf=document.getElementById('wf'),acc=0,h='';
+  steps.forEach(function(s,i){
+    if(s.g){h+='<div class="wf-grp">'+s.g+'<small>'+s.gs+'</small></div>';return;}
+    var from,to;
+    if(s.t){from=0;to=s.v;acc=s.v;}else if(i===0){from=0;to=s.v;acc=s.v;}else{from=acc;to=acc+s.v;acc=to;}
+    if(s.t)h+='<div class="sep"></div>';
+    h+='<div class="lab'+(s.t?' row-total':'')+'"'+(s.t?' style="font-weight:700"':'')+'>'+s.l+(s.done?' <span class="tag">적용 완료</span>':'')+(s.s?'<small>'+s.s+'</small>':'')+'</div>'+
+       '<div class="trk"><div class="bar" data-i="'+i+'" style="left:'+(from/MAX*100)+'%;width:'+Math.max(.6,(to-from)/MAX*100)+'%;background:'+s.c+'"></div>'+
+       '<div class="goal" style="left:'+(5000/MAX*100)+'%"></div></div>'+
+       '<div class="val"'+(s.t?'':' style="font-weight:500"')+'>'+(s.t||i===0?usd(s.v):'+'+usd(s.v))+'</div>';
+  });
+  wf.innerHTML='<div></div><div class="goal-lab" style="position:relative"><span style="position:absolute;left:'+(5000/MAX*100)+'%;transform:translateX(-50%);white-space:nowrap">목표 $5,000</span>&nbsp;</div><div></div>'+h;
+  wf.querySelectorAll('.bar').forEach(function(b){var s=steps[+b.dataset.i];bindTip(b,'<div class="t">'+s.l.replace('+ ','')+'</div><div>'+s.d+'</div>');});
+
+
+  /* 3. 돈 비교 */
+  var money=[
+    {l:'쓰는 광고비',s:'4만 원 × 4일 + 6만 원 × 25일',v:166,c:'var(--ink2)',d:'12/3~12/31에 지금보다 더 쓰는 광고비.'},
+    {l:'12월에 돌아오는 돈',s:'스토어 수수료 뺀 값',v:207,c:'var(--blue-l)',d:'연간 구독은 첫 결제 때 1년치가 한 번에 들어옵니다. 구독자 112명 × 약 $12.8.'},
+    {l:'1년간 돌아오는 돈',s:'구독자 약 112명',v:305,c:'var(--blue)',d:'구독자 1명이 1년간 남기는 돈 약 $19(약 2.7만 원) × 112명.'}
+    ];
+  var mh='';money.forEach(function(m,i){mh+='<div class="lab">'+m.l+'<small>'+m.s+'</small></div><div class="trk"><div class="bar" data-i="'+i+'" style="width:'+(m.v/330*100)+'%;background:'+m.c+'"></div></div><div class="val">'+m.v+'만 원</div>';});
+  var me=document.getElementById('money');me.innerHTML=mh;
+  me.querySelectorAll('.bar').forEach(function(b){var m=money[+b.dataset.i];bindTip(b,'<div class="t">'+m.l+' 약 '+m.v+'만 원</div><div>'+m.d+'</div>');});
+
+  /* 4. 신호등 */
+  var SMIN=3000,SMAX=9000;
+  var zones=[[SMIN,6000,'z1','벤치마크 안: 계속 늘림'],[6000,7000,'z3','주의'],[7000,SMAX,'z4','멈춤']];
+  var zh='';zones.forEach(function(z){zh+='<div class="zone '+z[2]+'" style="flex:'+(z[1]-z[0])+'">'+z[3]+'</div>';});
+  document.getElementById('zones').innerHTML=zh;
+  var th='';[6000,7000].forEach(function(v){th+='<span style="left:'+((v-SMIN)/(SMAX-SMIN)*100)+'%">'+v.toLocaleString('en-US')+'원</span>';});
+  document.getElementById('ticks').innerHTML=th;
+  var sc=document.getElementById('scale');
+  [[5200,'한국<br>5,200원'],[6300,'일본<br>6,300원']].forEach(function(p){var d=document.createElement('div');d.className='pin';d.style.left=((p[0]-SMIN)/(SMAX-SMIN)*100)+'%';d.innerHTML=p[1];sc.appendChild(d);});
+
+
+  /* 5. 타임라인 */
+  function pos(d){return ((d-1)/31*100);}
+  var rows=[
+    {g:'제품'},
+    {l:'컨버전 개선 실험',s:'하드 페이월 1차 → 하드 vs 소프트 2차',bars:[[1,5,'var(--ink2)'],[5,16,'var(--blue)']],ms:[[4.5,'1차 판단'],[16,'2차 판단']],d:'1차는 그룹별 체험 100건이 쌓이는 12/4~5에 판단. 이어서 하드 vs 소프트 페이월을 더 극단적으로 비교하는 2차를 약 10일.'},
+    {l:'체험 직후 해지 줄이기',s:'컨버전2 방어',bars:[[5,32,'var(--blue)']],d:'하드 페이월이 아닌 그룹도 체험 10분 안 해지가 6%에서 17%로 늘었습니다. 11/18 빌드 쪽 원인을 확인하고 고칩니다.'},
+    {l:'가격 인상 테스트',s:'20~30% 인상',bars:[[20,32,'var(--blue)']],d:'2차 실험이 끝난 뒤 12/20 전후 시작. 1월까지 이어서 판단.'},
+    {g:'마케팅'},
+    {l:'퍼포먼스 광고 2배',s:'한국·일본, 하루 14만 원',bars:[[1,32,'var(--ink2)']],d:'11/26부터 적용 완료. 12월 내내 유지.'},
+    {l:'퍼포먼스 광고 확대',s:'안드로이드·영미권',bars:[[3,7,'var(--blue)'],[7,32,'var(--blue-l)']],ms:[[3,'18만 원'],[7,'판단']],tight:1,d:'12/3 하루 18만 원으로 한 단계. 12/7 늘린 몫의 체험 단가를 보고 6,000원 안쪽이면 안드로이드·영미권으로 넓혀 20만 원까지.'},
+    {l:'한국 크리에이터 광고',s:'소개 매거진, X 포스팅',bars:[[1,15,'var(--blue)']],ms:[[15,'게시']],d:'섭외 후 12/15 전에 게시해야 연내 효과가 있습니다.'},
+    {l:'Owned Media',s:'Threads·X, IG·TT',bars:[[1,32,'var(--blue)']],d:'12/1부터 적극 테스트. 매주 게시 수와 오가닉 온보딩을 확인합니다.'},
+    {g:'점검'},
+    {l:'MRR 점검',s:'위클리 싱크',ms:[[10,'중간 $3.25~3.4k'],[31,'12/31']],d:'12/10 위클리에서 실제 MRR이 $3,250~3,400 근처인지, 12/31에 최종 확인.'}
+  ];
+  var hd='<div></div><div class="hd">';[[1,'start'],[7],[14],[21],[28,'','wide'],[31,'end']].forEach(function(d){var p=pos(d[0])+100/62;var tr=d[1]==='start'?'translateX(-'+(100/62)+'%);left:0':d[1]==='end'?'translateX(-100%)':'';hd+='<span class="'+(d[2]||'')+'" style="left:'+(d[1]==='end'?100:p)+'%;'+(d[1]==='start'?'left:0;transform:none':d[1]==='end'?'transform:translateX(-100%)':'')+'">12/'+d[0]+'</span>';});hd+='</div>';
+  var tlh=hd;
+  rows.forEach(function(r,i){
+    if(r.g){tlh+='<div class="grp">'+r.g+'</div>';return;}
+    var t='<div class="vl" style="left:'+pos(10.5)+'%"></div>';
+    (r.bars||[]).forEach(function(b){t+='<div class="b" data-i="'+i+'" style="left:'+pos(b[0])+'%;width:'+(pos(b[1])-pos(b[0]))+'%;background:'+b[2]+'"></div>';});
+    (r.ms||[]).forEach(function(m){var p=Math.min(pos(m[0]+.5),98.5);t+='<div class="m" data-i="'+i+'" style="left:'+p+'%"></div><div class="ml'+(r.tight?' tight':'')+'" style="left:'+p+'%;'+(p>90?'transform:translateX(-100%)':'')+'">'+m[1]+'</div>';});
+    tlh+='<div class="lab">'+r.l+'<small>'+r.s+'</small></div><div class="trk">'+t+'</div>';
+  });
+  var tl=document.getElementById('tl');tl.innerHTML=tlh;
+  tl.querySelectorAll('.b,.m').forEach(function(el){var r=rows[+el.dataset.i];bindTip(el,'<div class="t">'+r.l+'</div><div>'+r.d+'</div>');});
+
+  /* 2. 선 그래프 */
+  var SER=[
+    {k:'현 상태 유지',c:'--base',v:[2678, 2692, 2707, 2721, 2736, 2750, 2765, 2779, 2794, 2808, 2823, 2837, 2852, 2866, 2880, 2895, 2909, 2924, 2938, 2953, 2967, 2982, 2996, 3011, 3025, 3039, 3054, 3068, 3083, 3097, 3112, 3117, 3123, 3128, 3134, 3139, 3145, 3150, 3156, 3161, 3167, 3172]},
+    {k:'광고 14만 원',c:'--orange',v:[2678, 2692, 2707, 2721, 2736, 2750, 2765, 2779, 2794, 2808, 2838, 2869, 2909, 2949, 2989, 3029, 3070, 3112, 3157, 3203, 3252, 3303, 3356, 3412, 3469, 3529, 3591, 3653, 3715, 3777, 3838, 3900, 3961, 4023, 4085, 4146, 4208, 4269, 4331, 4392, 4449, 4506]},
+    {k:'광고 20만 원',c:'--blue',v:[2678, 2692, 2707, 2721, 2736, 2750, 2765, 2779, 2794, 2808, 2838, 2869, 2909, 2949, 2998, 3047, 3097, 3149, 3208, 3270, 3335, 3402, 3473, 3546, 3622, 3701, 3782, 3864, 3946, 4027, 4109, 4192, 4276, 4360, 4443, 4527, 4611, 4695, 4778, 4862, 4941, 5020]},
+    {k:'컨버전 목표 달성',c:'--violet',v:[2678, 2692, 2707, 2721, 2736, 2750, 2765, 2779, 2794, 2808, 2838, 2869, 2909, 2949, 2998, 3047, 3097, 3152, 3220, 3294, 3375, 3463, 3558, 3660, 3768, 3883, 4006, 4128, 4250, 4372, 4494, 4624, 4753, 4882, 5012, 5141, 5271, 5400, 5529, 5659, 5784, 5909],dash:1}
+  ];
+  var N=41,svg=document.getElementById('line'),box=document.getElementById('lineBox');
+  function lab(i){var d=new Date(2026,10,20+i);return (d.getMonth()+1)+'/'+d.getDate();}
+  function draw(){
+    var cs=getComputedStyle(document.documentElement);function c(n){return cs.getPropertyValue(n).trim();}
+    var W=box.clientWidth,H=W<500?250:320,L=46,R=W<500?52:160,T=14,Bm=30,lo=2500,hi=6300;
+    function x(i){return L+(W-L-R)*i/N;} function y(v){return T+(H-T-Bm)*(1-(v-lo)/(hi-lo));}
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('height',H);
+    var g='';
+    [3000,4000,6000].forEach(function(v){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+c('--grid')+'"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">$'+(v/1000)+'k</text>';});
+    g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(H-Bm)+'" y2="'+(H-Bm)+'" stroke="'+c('--axis')+'"/>';
+    g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(5000)+'" y2="'+y(5000)+'" stroke="'+c('--ink')+'" stroke-width="1.5" stroke-dasharray="4 4"/><text x="'+(L-8)+'" y="'+(y(5000)+4)+'" text-anchor="end" style="fill:'+c('--ink')+';font-weight:600">$5k</text>';
+    var ticks=W<500?[0,11,31,41]:[0,11,20,31,41];
+    ticks.forEach(function(i){g+='<text x="'+x(i)+'" y="'+(H-10)+'" text-anchor="'+(i===0?'start':i===N?'end':'middle')+'">'+lab(i)+'</text>';});
+    [[11,'오늘'],[20,'12/10 점검']].forEach(function(m){g+='<line x1="'+x(m[0])+'" x2="'+x(m[0])+'" y1="'+T+'" y2="'+(H-Bm)+'" stroke="'+c('--grid')+'"/><text x="'+(x(m[0])+5)+'" y="'+(T+10)+'">'+m[1]+'</text>';});
+    SER.forEach(function(se){g+='<polyline points="'+se.v.map(function(v,i){return x(i).toFixed(1)+','+y(v).toFixed(1)}).join(' ')+'" fill="none" stroke="'+c(se.c)+'" stroke-width="'+(se.dash?2.5:2)+'"'+(se.dash?' stroke-dasharray="6 4"':'')+' stroke-linejoin="round" stroke-linecap="round"/>';});
+    if(W>=500){var y3=y(SER[2].v[N]),y4=y(SER[3].v[N]),bx=x(N)+62;
+    g+='<path d="M'+bx+','+y4+' L'+(bx+6)+','+y4+' L'+(bx+6)+','+y3+' L'+bx+','+y3+'" fill="none" stroke="'+c('--violet')+'" stroke-width="1.5"/><text x="'+(bx+12)+'" y="'+((y3+y4)/2-2)+'" style="fill:'+c('--violet')+';font-weight:700;font-size:14px">+'+usd(Math.round((SER[3].v[N]-SER[2].v[N])/10)*10)+'</text><text x="'+(bx+12)+'" y="'+((y3+y4)/2+14)+'" style="fill:'+c('--ink2')+';font-size:11.5px">컨버전 개선 효과</text>';}
+    SER.forEach(function(se){var v=se.v[N];g+='<circle cx="'+x(N)+'" cy="'+y(v)+'" r="4" fill="'+c(se.c)+'" stroke="'+c('--bg')+'" stroke-width="2"/><text x="'+(x(N)+8)+'" y="'+(y(v)+4)+'" style="fill:'+c('--ink')+';font-weight:600">'+usd(Math.round(v/10)*10)+'</text>';});
+    g+='<g id="hv" style="display:none"><line id="hvl" y1="'+T+'" y2="'+(H-Bm)+'" stroke="'+c('--ink')+'" stroke-opacity=".3"/>'+SER.map(function(se,k){return '<circle id="hv'+k+'" r="4" fill="'+c(se.c)+'" stroke="'+c('--bg')+'" stroke-width="2"/>'}).join('')+'</g>';
+    g+='<rect class="hit" x="'+L+'" y="0" width="'+(W-L-R)+'" height="'+H+'" fill="transparent"/>';
+    svg.innerHTML=g;
+    var hv=svg.querySelector('#hv'),hit=svg.querySelector('.hit');
+    function mv(e){var p=e.touches?e.touches[0]:e,r=svg.getBoundingClientRect();var i=Math.max(0,Math.min(N,Math.round((p.clientX-r.left-L)/(W-L-R)*N)));
+      hv.style.display='';svg.querySelector('#hvl').setAttribute('x1',x(i));svg.querySelector('#hvl').setAttribute('x2',x(i));
+      SER.forEach(function(se,k){var el=svg.querySelector('#hv'+k);el.setAttribute('cx',x(i));el.setAttribute('cy',y(se.v[i]));});
+      var body=SER.slice().reverse().map(function(se){return '<div class="row"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+c(se.c)+';margin-right:6px"></i>'+se.k+'</span><b>'+usd(se.v[i])+'</b></div>'}).join('');
+      showTip(e,'<div class="t">'+lab(i)+(i===20?' · 중간 점검':'')+'</div>'+body);}
+    hit.addEventListener('mousemove',mv);hit.addEventListener('touchstart',mv,{passive:true});hit.addEventListener('touchmove',mv,{passive:true});
+    hit.addEventListener('mouseleave',function(){hv.style.display='none';hideTip();});
+  }
+  draw();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(draw,100);});
+})();
+</script>
+</body>
+</html>
