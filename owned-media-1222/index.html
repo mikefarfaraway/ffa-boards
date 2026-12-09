@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>DOOD 12/22 테스트 플랜</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+/* VOICE work, one-page overview of the Owned Media strategy for the team
+   IDEA strategy on top, a channel map in the middle, operating flow below
+   COLOUR quiet neutrals (white, warm gray, near-black) with one accent (indigo); channels marked by a small colour dot only; red only for open decisions
+   TYPE Pretendard throughout, weight and size do the hierarchy */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141417);--ink:light-dark(#18181b,#f4f4f5);--mute:light-dark(#71717a,#a1a1aa);--line:light-dark(#e4e4e7,#2e2e33);--soft:light-dark(#f6f6f7,#1c1c20);--acc:light-dark(#4f46e5,#8b85ff);--accsoft:light-dark(#eef0ff,#22224a);--red:light-dark(#dc2626,#f87171);
+--tt:#25c2d6;--ig:#e1306c;--th:#4f46e5;--x:#71717a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-weight:700;line-height:1.3;margin:0;letter-spacing:-.02em}
+a{color:var(--acc);text-decoration:none}
+header{padding:48px 0 36px;border-bottom:1px solid var(--line)}
+header .kick{font-size:13px;font-weight:600;color:var(--acc)}
+header h1{font-size:clamp(26px,3.6vw,36px);margin:8px 0 24px;max-width:24em}
+.pillars{margin:0;padding-left:20px;font-size:16px;line-height:1.9}
+.pillars b{color:var(--acc);margin-right:6px}
+.pillars span{color:var(--mute);font-size:14px;margin-left:4px}
+.meta{font-size:13px;margin:16px 0 0;color:var(--mute)}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+h2{font-size:21px;margin-bottom:4px}
+.sub{color:var(--mute);margin:0 0 20px;font-size:14.5px}
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card .ch{font-size:12.5px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:7px}
+.card .ch::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--x)}
+.card.tt .ch::before{background:var(--tt)}.card.ig .ch::before{background:var(--ig)}.card.th .ch::before{background:var(--th)}
+.card h3{font-size:18px}
+.card .acct{font-size:13px;color:var(--mute);margin-top:-6px}
+.role{font-weight:600;font-size:14.5px;line-height:1.5;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.card dl{margin:0;display:grid;gap:8px;font-size:13.5px}
+.card dt{font-size:11.5px;color:var(--mute);font-weight:600}
+.card dd{margin:0;line-height:1.5}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--mute);margin-top:auto;align-self:flex-start}
+.pill.go{background:var(--accsoft);color:var(--acc)}
+.arrow{text-align:center;color:var(--mute);font-size:13.5px;margin-top:14px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:4px}
+.step{border:1px solid var(--line);border-radius:12px;padding:12px}
+.step .n{font-size:12px;font-weight:700;color:var(--acc)}
+.step b{display:block;font-size:14px;line-height:1.35;margin-top:2px;font-weight:600}
+.step span{display:block;font-size:12.5px;color:var(--mute);line-height:1.45;margin-top:4px}
+.step.win{border-color:var(--acc);background:var(--accsoft)}
+.anat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:8px;margin-top:12px;font-size:13.5px}
+.anat div{padding:12px 14px;border-radius:12px;background:var(--soft);color:var(--mute)}
+.anat b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.who{display:grid;gap:12px}
+.who div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:baseline;font-size:14.5px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.who div:last-child{border-bottom:0}
+.who b{font-size:13.5px;font-weight:700}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.tl > div{padding:16px 18px;border-radius:14px;background:var(--soft);border-top:3px solid var(--line)}
+.tl > div.now{border-top-color:var(--acc)}
+.tl .when{font-size:12.5px;font-weight:600;color:var(--mute)}
+.tl > div.now .when{color:var(--acc)}
+.tl h3{font-size:16px;margin:4px 0 8px}
+.tl ul{margin:0;padding-left:18px;font-size:14px;color:var(--mute)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rule{border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--mute)}
+.rule b{display:block;font-size:14.5px;color:var(--ink);font-weight:600;margin-bottom:2px}
+.open{border-bottom:0}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.q{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:12px;padding:14px 16px}
+.q b{display:block;font-weight:600}
+.q span{color:var(--mute);font-size:13.5px}
+.bar{display:grid;grid-template-columns:1fr 3fr;border-radius:12px;overflow:hidden;font-weight:600;font-size:14.5px;margin-bottom:16px}
+.bar div{padding:12px 16px}
+.bar small{display:block;font-weight:400;font-size:12.5px;opacity:.75}
+.b1{background:var(--ink);color:var(--bg)}
+.b2{background:var(--accsoft);color:var(--acc)}
+.parts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px}
+.part{border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.ph{display:flex;align-items:center;gap:10px}
+.ph h3{font-size:18px}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;background:var(--soft);color:var(--mute)}
+.own{margin-left:auto;font-size:12.5px;color:var(--mute);font-weight:600}
+.what{margin:8px 0 10px;font-weight:600;font-size:14.5px}
+.part ul{margin:0;padding-left:18px;font-size:14px;color:var(--mute)}
+.part li{margin-bottom:5px}
+.track{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.track::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
+.track li{position:relative;padding:30px 18px 0 0}
+.track li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--mute)}
+.track li.now::before{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 4px var(--accsoft)}
+.track li.mile::before{border-color:var(--acc)}
+.track .when{font-size:12.5px;font-weight:600;color:var(--mute)}
+.track li.now .when{color:var(--acc)}
+.track b{display:block;font-size:15.5px;margin:2px 0 4px}
+.track span{display:block;font-size:13.5px;color:var(--mute);line-height:1.55}
+@media(max-width:720px){.parts,.bar{grid-template-columns:minmax(0,1fr)}.track{grid-template-columns:minmax(0,1fr)}.track::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}.track li{padding:0 0 20px 32px}}
+footer{padding:24px 0 44px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:1000px){.map{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.map,.pillars,.tl,.rules,.qs,.steps,.anat{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kick">DOOD Owned Media · 12/22 테스트</div>
+    <h1>이기는 이야기 하나를 찾고, 그 방식을 굴러가는 구조로 만든다</h1>
+    <ul class="pillars">
+      <li><b>찾는다</b> TikTok에서 영상을 많이 돌려 이기는 이야기(포맷)를 찾는다 <span>조회수 먼저, 설치로 확인</span></li>
+      <li><b>쌓는다</b> 이긴 것만 공식 채널에 올리고, Threads는 매일 꾸준히 쌓는다</li>
+      <li><b>넘긴다</b> 직접 겪어 본 흐름을 자동화해 12/22 합류 인턴에게 넘긴다 <span>자동화는 테스트 수준부터</span></li>
+    </ul>
+    <p class="meta">12/2 1차 · 12/8 2차 싱크 · 12/9 1on1 기준 · 이번 주 형구님·재진님 우선순위 1번</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>운영 채널 한눈에</h2>
+    <p class="sub">채널마다 하는 일이 다르다. 같은 글을 여러 계정에 동시에 올리지 않는다</p>
+    <div class="map">
+      <div class="card tt">
+        <div class="ch">TikTok</div>
+        <h3>테스트장</h3>
+        <div class="acct">가상 인물 계정 · 일본 폰 A·B</div>
+        <div class="role">영상을 많이 올려 이기는 이야기를 빨리 찾는다</div>
+        <dl><dt>무엇을</dt><dd>1번 훅 + 2번 스토리텔링 영상, AI로 변형 대량 제작</dd>
+        <dt>얼마나</dt><dd>계정당 하루 1개부터</dd>
+        <dt>언어</dt><dd>영어 메인, 일본어 서브</dd></dl>
+        <span class="pill go">게시 시작</span>
+      </div>
+      <div class="card ig">
+        <div class="ch">Instagram 릴스</div>
+        <h3>검증된 것만</h3>
+        <div class="acct">공식 계정 @doodotapp</div>
+        <div class="role">TikTok에서 이긴 영상만 올린다</div>
+        <dl><dt>무엇을</dt><dd>이긴 영상, 광고 소재 영상도 가능</dd>
+        <dt>함께</dt><dd>지금 피드는 유지, 태그된 유저 게시물은 스토리로 리포스트</dd>
+        <dt>방법</dt><dd>Trial Reels가 열리면 먼저 시험</dd></dl>
+        <span class="pill">이긴 영상 나오면</span>
+      </div>
+      <div class="card th">
+        <div class="ch">Threads ①</div>
+        <h3>공식 계정</h3>
+        <div class="acct">DOOD 공식 · 레퍼런스 <a href="https://www.threads.com/@shardee_official">@shardee_official</a></div>
+        <div class="role">"이거 좋다" 한 줄 + 결과 이미지, 댓글에 "이 앱이야"</div>
+        <dl><dt>무엇을</dt><dd>낙서 그림과 진짜 같은 실사 사진을 번갈아</dd>
+        <dt>얼마나</dt><dd>하루 2개</dd>
+        <dt>노리는 것</dt><dd>공유·리포스트로 설치 유입</dd></dl>
+        <span class="pill go">12/9 결정 · 제작 흐름 준비</span>
+      </div>
+      <div class="card th">
+        <div class="ch">Threads ②</div>
+        <h3>앱 4개 추천</h3>
+        <div class="acct">새 독립 계정 · 팔로워 0에서 시작</div>
+        <div class="role">추천 글 속에 DOOD를 자연스럽게 섞는다</div>
+        <dl><dt>무엇을</dt><dd>앱 풀에서 DOOD + 다른 앱 3개, 피그마 이미지, 첫 댓글에 링크</dd>
+        <dt>얼마나</dt><dd>12시간 간격 예약 게시</dd>
+        <dt>담당</dt><dd>재진님 (자동화)</dd></dl>
+        <span class="pill go">이번 주 시작</span>
+      </div>
+      <div class="card x">
+        <div class="ch">X</div>
+        <h3>Build in Public 지속</h3>
+        <div class="acct">형구님·재진님 각자 계정</div>
+        <div class="role">사용자 모으는 채널로 보지 않는다. 힘 빼고 운영</div>
+        <dl><dt>무엇을</dt><dd>만드는 과정 공유(빌드 인 퍼블릭)</dd>
+        <dt>누가</dt><dd>형구님 일본, 재진님 글로벌</dd></dl>
+        <span class="pill">각자 알아서</span>
+      </div>
+    </div>
+    <p class="arrow">TikTok에서 이긴 영상 → Instagram 릴스로 · 이긴 2번 스토리텔링은 1번 훅만 바꿔 다시 TikTok으로 ↺</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <h2>영상 제작 워크플로우</h2>
+      <p class="sub">TikTok·IG 릴스 공통</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><b>기획</b><span>1번 훅 + 2번 스토리텔링 조합 정하기</span></div>
+        <div class="step"><div class="n">2</div><b>AI로 대량 변형</b><span>AI 티 안 나는 선까지, 예쁜 것보다 조회수</span></div>
+        <div class="step"><div class="n">3</div><b>TikTok 게시</b><span>그 나라 폰에서만</span></div>
+        <div class="step"><div class="n">4</div><b>판독</b><span>조회수 → 설치(튄 날로 추정)</span></div>
+        <div class="step win"><div class="n">5</div><b>IG 릴스로</b><span>이긴 것만</span></div>
+      </div>
+    </div>
+    <div>
+      <h2>누가 무엇을</h2>
+      <p class="sub">이번 주</p>
+      <div class="who">
+        <div><b>형구님</b><span>1번 훅: 요즘 인기 포맷과 따라 할 훅 벤치마크</span></div>
+        <div><b>재진님</b><span>2번 스토리텔링: DM방 레퍼런스로 릴스·TikTok 변형 계획, 일부 실제 촬영. Threads 두 계정 제작 흐름</span></div>
+        <div><b>같이</b><span>1번 + 2번을 붙여 몇 번 올려 보고 흐름 정리</span></div>
+        <div><b>인턴 12/22~</b><span>만들고 올리기, 이미지 모으기·사진 고르기 같은 반복 일. 주원님은 영어 콘텐츠 뉘앙스</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>영상 구성</h2>
+    <p class="sub">한 영상 = 1번 훅 + 2번 스토리텔링. 이긴 2번은 두고 1번만 갈아 끼워 다시 테스트한다</p>
+    <div class="bar"><div class="b1">1번 훅<small>처음 1~3초</small></div><div class="b2">2번 스토리텔링<small>영상의 메인</small></div></div>
+    <div class="parts">
+      <div class="part">
+        <div class="ph"><span class="tag">1번</span><h3>훅</h3><span class="own">형구님</span></div>
+        <p class="what">극초반에 시선을 붙잡아 넘기지 않게 만드는 부분</p>
+        <ul>
+          <li>요즘 TikTok·릴스에서 반응 좋은 포맷과 훅을 벤치마크해 그대로 빌린다</li>
+          <li>새로 공들여 만들지 않는다. 이미 검증된 것만 쓴다</li>
+          <li>여러 개를 모아 두고, 같은 2번에 바꿔 붙여 어느 훅이 잘 먹히는지 본다</li>
+        </ul>
+      </div>
+      <div class="part">
+        <div class="ph"><span class="tag">2번</span><h3>스토리텔링</h3><span class="own">재진님</span></div>
+        <p class="what">DOOD를 소개하고 "나도 써 보고 싶다"는 마음을 만드는 메인. 우리가 실험으로 찾는 부분</p>
+        <ul>
+          <li>인스타 DM방에 모은 레퍼런스로 이야기 가설을 세운다. 첫 아이디어는 사람 없이 앱 화면만, 또는 강아지만 나오는 영상</li>
+          <li>AI로 변형을 많이 만든다. AI 티가 안 나는 선까지, 일부는 실제로 촬영</li>
+          <li>사진이 낙서로 바뀌는 장면은 실제 앱 화면을 쓴다. 영상과 댓글에 DOOD 이름을 남긴다</li>
+          <li>영어 메인, 일본어 서브</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>진행 타임라인</h2>
+    <ol class="track">
+      <li class="now"><div class="when">12/8 ~ 이번 주</div><b>흐름 설계·첫 게시</b><span>1번 + 2번 붙여 첫 업로드, Threads 두 계정 시작, 제작 흐름 정리</span></li>
+      <li><div class="when">다음 주 ~ 12/21</div><b>실행하며 찾기</b><span>정리한 흐름을 쭉 실행하며 이기는 이야기 찾기, 테스트 수준 자동화</span></li>
+      <li class="mile"><div class="when">12/22</div><b>인턴 합류</b><span>겪어 본 흐름을 인턴에게 넘기기 시작</span></li>
+      <li><div class="when">12/22 이후</div><b>자동화·확장</b><span>변형 자동 생성·자동 업로드, 이긴 이야기에 훅·언어·인물 바꾸기</span></li>
+    </ol>
+  </div>
+</section>
+
+
+
+<footer>
+  <div class="wrap">자세한 내용: <a href="https://drive.google.com/drive/folders/1XlrIK0zu64Jqa-cKZZBfAxsKTq1zcvVz">Drive 기준 폴더의 플랜 문서</a> · <a href="https://app.notion.com/p/4237c4dd4dd381df93c2d2fd91607622">DOOD GTM 레퍼런스 DB</a></div>
+</footer>
+</body>
+</html>
