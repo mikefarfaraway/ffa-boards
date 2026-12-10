@@ -198,7 +198,7 @@ footer{font-size:13px;color:var(--ink2);margin-top:24px}
   <h2>무엇으로 $5,000을 채우나</h2>
   <p class="sub">아무것도 안 해도 $3,170까지는 갑니다. 그 위에 할 일이 하나씩 쌓입니다. 막대에 마우스를 올리면 자세한 설명이 나옵니다.</p>
   <div class="wf-wrap"><div class="wf" id="wf"></div></div>
-  <div class="legend"><span><i style="background:var(--base)"></i>그냥 두어도 되는 몫</span><span><i style="background:var(--blue)"></i>지금 계획에 들어간 일</span><span><i style="background:var(--blue-l)"></i>광고 플랫폼·지역 확대</span><span><i style="background:var(--total)"></i>합계</span></div>
+  <div class="legend"><span><i style="background:var(--base)"></i>그냥 두어도 되는 몫</span><span><i style="background:var(--blue)"></i>계획한 일</span><span><i style="background:var(--total)"></i>합계</span></div>
   <p class="foot">모든 숫자는 Claude 추정입니다. 11/20 MRR $2,678(RevenueCat)에서 출발했습니다.</p>
 </section>
 
@@ -308,9 +308,8 @@ footer{font-size:13px;color:var(--ink2);margin-top:24px}
     {g:'마케팅',gs:'효율을 지키며 채널과 타깃 넓히기'},
     {l:'+ 퍼포먼스 광고 2배',done:1,s:'한국·일본 메타 광고 하루 7만 → 14만 원',v:500,c:'var(--blue)',d:'이미 적용 완료. 한국·일본 광고 예산 2배.'},
     {l:'+ Owned Media',st:'진행 중',s:'Threads·X, IG·TT 콘텐츠로 무료 유입 늘리기',v:300,c:'var(--blue)',d:'12월 오가닉 온보딩 약 2,000명 추가가 목표. 한국 11/16처럼 하루 531명 들어오는 날이 4~5번이면 됩니다.'},
-    {t:1,l:'지금 계획 합계',v:4510,c:'var(--total)',d:'광고를 하루 14만 원으로 두면 12/31에 이 정도. 목표까지 $490 부족.'},
-    {l:'+ 광고 플랫폼·지역 확대',st:'진행 중',s:'안드로이드·영미권으로 넓혀 하루 20만 원까지',v:510,c:'var(--blue-l)',d:'한국·일본 iOS 밖으로 넓힙니다. 체험 1건당 6,000원을 넘지 않을 때만 계속. 목표까지 남는 몫을 채웁니다.'},
-    {t:1,l:'광고 확대까지',v:5020,c:'var(--total)',d:'목표 $5,000을 겨우 넘습니다. 여유가 작아 체험 1건당 광고비 관리가 중요합니다.'}
+    {l:'+ 광고 플랫폼·지역 확대',st:'진행 중',s:'안드로이드·영미권으로 넓혀 하루 20만 원까지',v:510,c:'var(--blue)',d:'한국·일본 iOS 밖으로 넓힙니다. 체험 1건당 6,000원을 넘지 않을 때만 계속. 목표까지 남는 몫을 채웁니다.'},
+    {t:1,l:'계획 합계',v:5020,c:'var(--total)',d:'목표 $5,000을 겨우 넘습니다. 광고를 하루 14만 원에 두면 약 $4,510에 그칩니다. 여유가 작아 체험 1건당 광고비 관리가 중요합니다.'}
     ];
   var wf=document.getElementById('wf'),acc=0,h='';
   steps.forEach(function(s,i){
