@@ -10,7 +10,7 @@ h1{font-size:clamp(22px,3vw,30px);margin:.1em 0 .2em}
 h2{font-size:18px;margin:28px 0 8px}
 .meta{color:var(--mute);font-size:13px}
 .lead{font-size:16px;margin:10px 0 0;max-width:78ch}
-.hero{display:grid;gap:14px;margin-top:18px}
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
 .subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .hk{border-radius:14px;padding:18px 20px;background:var(--soft)}
 .hk.main{border:2px solid var(--acc)}
@@ -18,11 +18,11 @@ h2{font-size:18px;margin:28px 0 8px}
 .hk .badge.sub{background:var(--mute)}
 .hk .n{font-size:15px;font-weight:700;margin-top:6px}
 .hk .v{font-size:clamp(44px,7vw,64px);font-weight:800;line-height:1.05;margin-top:4px}
-.hk.subk{padding:14px 18px}.hk.subk .v{font-size:clamp(30px,4vw,38px)}.hk.subk svg{max-height:110px}
+.hk.subk{padding:14px 18px}.hk.subk .v{font-size:clamp(30px,4vw,38px)}
 .hk .d{font-size:15px;font-weight:700}
 .hk .g{font-size:13px;color:var(--mute);margin-top:2px}
 .hk svg{width:100%;display:block;margin-top:10px}
-@media(max-width:760px){.subs{grid-template-columns:1fr}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
 .hk .mrrg{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:18px}
 .k{background:var(--soft);border-radius:12px;padding:14px 16px}
@@ -200,18 +200,18 @@ function tile(n,key,fmt,isRate,goal,t,inv){const a=W.at(-1)[key],b=W.at(-2)[key]
  else{const r=(a-b)/b*100;d=(r>=0?'▲ ':'▼ ')+Math.abs(r).toFixed(0)+'%';cls=Math.abs(r)<3?'fl':(r>0)!=!!inv?'up':'dn'}
  return `<div class="k"><div class="n">${n}</div><div class="v">${fmt(a)}</div><div class="d ${cls}">${d} <span class="fl" style="font-weight:400">지난주 ${fmt(b)}</span></div>${spark(W.map(r=>r[key]).filter(v=>v!=null),goal)}<div class="t">${t}</div></div>`}
 const m=DATA.mrr,ma=m.at(-1).v,mp=DATA.mrrPrev||m.at(-2),mg=DATA.mrrGoal;
-function mrrline(){const w=760,h=180,pl=36,pr=130,pt=24,pb=22,mn=1500,toT=d=>{const[a,b]=d.split('/').map(Number);return Date.UTC(2026,a-1,b)};
+function mrrline(){const w=440,h=150,pl=30,pr=104,pt=24,pb=22,mn=1500,toT=d=>{const[a,b]=d.split('/').map(Number);return Date.UTC(2026,a-1,b)};
  const t0=toT(m[0].d),t1=toT(mg.d),mx=mg.v*1.04,x=t=>pl+(t-t0)/(t1-t0)*(w-pl-pr),y=v=>pt+(1-(v-mn)/(mx-mn))*(h-pt-pb);
  const proj=Math.round(ma+mg.pace7*mg.daysLeft),lx=x(toT(m.at(-1).d)),ly=y(ma);
  let g=`<svg viewBox="0 0 ${w} ${h}"><line x1="${pl}" x2="${x(t1)}" y1="${y(mg.v)}" y2="${y(mg.v)}" stroke="var(--up)" stroke-dasharray="5 4"/><text x="${x(t1)+6}" y="${y(mg.v)+4}" font-size="12" fill="var(--up)" font-weight="700">목표 $${mg.v.toLocaleString()}</text>`;
  g+=`<line x1="${lx}" x2="${x(t1)}" y1="${ly}" y2="${y(proj)}" stroke="var(--mute)" stroke-width="2" stroke-dasharray="2 4"/><text x="${x(t1)+6}" y="${y(proj)+4}" font-size="11" fill="var(--mute)">지금 속도면 $${proj.toLocaleString()}</text>`;
  g+=`<line x1="${x(t1)}" x2="${x(t1)}" y1="${pt}" y2="${h-pb}" stroke="currentColor" stroke-opacity=".2"/>`;
  g+=`<polyline fill="none" stroke="var(--acc)" stroke-width="3" points="${m.map(r=>x(toT(r.d))+','+y(r.v)).join(' ')}"/>`;
- m.forEach((r,i)=>{const last=i==m.length-1,lab=last||i==0||i==1||r.d==mp.d;g+=`<circle cx="${x(toT(r.d))}" cy="${y(r.v)}" r="${last?6:3.5}" fill="var(--acc)"><title>${r.d} $${r.v.toLocaleString()}</title></circle>`;
+ m.forEach((r,i)=>{const last=i==m.length-1,lab=last||i==0||i==1;g+=`<circle cx="${x(toT(r.d))}" cy="${y(r.v)}" r="${last?6:3.5}" fill="var(--acc)"><title>${r.d} $${r.v.toLocaleString()}</title></circle>`;
   if(lab)g+=`<text x="${x(toT(r.d))}" y="${y(r.v)-10}" font-size="${last?14:11}" font-weight="${last?800:600}" text-anchor="middle" fill="currentColor">$${r.v.toLocaleString()}</text><text x="${x(toT(r.d))}" y="${h-4}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">${r.d}</text>`});
  g+=`<text x="${x(t1)}" y="${h-4}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">${mg.d}</text>`;
  return g+'</svg>'}
-const mrrHero=`<div class="hk main"><span class="badge">KEY METRIC</span><div class="n">MRR (월 반복 매출)</div><div class="mrrg"><div class="v">$${ma.toLocaleString()}</div><div class="d ${ma>=mp.v?'up':'dn'}">${ma>=mp.v?'▲':'▼'} $${Math.abs(ma-mp.v).toLocaleString()} <span class="fl" style="font-weight:400">1주 전(${mp.d}) $${mp.v.toLocaleString()}</span></div></div><div class="g">${mg.d} 목표 $${mg.v.toLocaleString()}까지 <b>$${(mg.v-ma).toLocaleString()}</b> · 남은 ${mg.daysLeft}일, 하루 <b>+$${mg.needPerDay}</b> 필요 · 최근 7일 평균 +$${mg.pace7}/일 (필요 속도의 <b>${(mg.pace7/mg.needPerDay).toFixed(1)}배</b>)</div>${mrrline()}<div class="g">${DATA.mrrNote}</div></div>`;
+const mrrHero=`<div class="hk subk main"><span class="badge">KEY METRIC</span><div class="n">MRR (월 반복 매출)</div><div class="mrrg"><div class="v">$${ma.toLocaleString()}</div><div class="d ${ma>=mp.v?'up':'dn'}">${ma>=mp.v?'▲':'▼'} $${Math.abs(ma-mp.v).toLocaleString()} <span class="fl" style="font-weight:400">1주 전(${mp.d}) $${mp.v.toLocaleString()}</span></div></div><div class="g">${mg.d} 목표 $${mg.v.toLocaleString()}까지 <b>$${(mg.v-ma).toLocaleString()}</b> · 남은 ${mg.daysLeft}일, 하루 <b>+$${mg.needPerDay}</b> 필요 · 최근 7일 평균 +$${mg.pace7}/일 (필요 속도의 <b>${(mg.pace7/mg.needPerDay).toFixed(1)}배</b>)</div>${mrrline()}<div class="g">${DATA.mrrNote}</div></div>`;
 function bigline(key,goal,label){const vals=W.map(r=>r[key]),w=420,h=150,pl=28,pr=62,pt=18,pb=22,mx=Math.max(goal,...vals)*1.15;
  const x=i=>pl+i/(vals.length-1)*(w-pl-pr),y=v=>pt+(1-v/mx)*(h-pt-pb);
  let g=`<svg viewBox="0 0 ${w} ${h}"><line x1="${pl}" x2="${w-pr}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--up)" stroke-dasharray="5 4"/><text x="${w-pr+4}" y="${y(goal)+4}" font-size="12" fill="var(--up)" font-weight="700">${label}</text>`;
@@ -220,7 +220,7 @@ function bigline(key,goal,label){const vals=W.map(r=>r[key]),w=420,h=150,pl=28,p
  return g+'</svg>'}
 function hk(cls,badge,n,key,goal,gl,note){const a=W.at(-1)[key],b=W.at(-2)[key],pp=(a-b)*100;
  return `<div class="hk ${cls}"><span class="badge ${cls=='main'?'':'sub'}">${badge}</span><div class="n">${n}</div><div class="v">${pct(a)}</div><div class="d ${pp>0?'up':'dn'}">${pp>0?'▲':'▼'} ${Math.abs(pp).toFixed(1)}%p <span class="fl" style="font-weight:400">지난주 ${pct(b)}</span></div><div class="g">목표 ${(goal*100).toFixed(0)}%까지 ${((goal-a)*100).toFixed(1)}%p · ${note}</div>${bigline(key,goal,gl)}</div>`}
-$('hero').innerHTML=mrrHero+`<div class="subs">${hk('subk','컨버전','컨버전1 (설치→체험)','c1',.15,'목표 15%','주 체험 시작 ÷ 주 설치')}${hk('subk','컨버전','컨버전2 (체험→결제)','c2',.35,'목표 35%','근사치: 결제 ÷ (결제+체험 해지)')}${hk('subk','컨버전','종합 컨버전 (설치→유료)','tot',.05,'목표 5%','컨버전1 × 컨버전2')}</div>`;
+$('hero').innerHTML=mrrHero+hk('subk','컨버전','종합 컨버전 (설치→유료)','tot',.05,'목표 5%','컨버전1 × 컨버전2')+hk('subk','컨버전','컨버전1 (설치→체험)','c1',.15,'목표 15%','주 체험 시작 ÷ 주 설치')+hk('subk','컨버전','컨버전2 (체험→결제)','c2',.35,'목표 35%','근사치: 결제 ÷ (결제+체험 해지)');
 $('tiles').innerHTML=
  tile('새 유료결제 (주)','paid',v=>Math.round(v)+'건',false,0,`하루 평균 ${W.at(-1).pd.toFixed(1)}건`)+
  (W.at(-1).cpi!=null&&W.at(-2).cpi!=null?tile('CPI (Meta 설치당 광고비)','cpi',v=>'₩'+Math.round(v).toLocaleString(),false,0,'Meta 광고비 ÷ Meta 집계 설치 · 낮을수록 좋음',true):`<div class="k"><div class="n">CPI (Meta 설치당 광고비)</div><div class="v fl">—</div><div class="t">이번 주 Meta 광고 데이터 없음 (커넥터 재로그인 필요)</div></div>`)+
