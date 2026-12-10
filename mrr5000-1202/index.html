@@ -57,6 +57,7 @@ h2{font-size:20px;line-height:1.4;margin:0 0 4px;letter-spacing:-.01em}
 .wf .lab{font-size:15px;line-height:1.3}
 .wf .lab small{display:block;color:var(--ink2);font-size:12.5px;line-height:1.4;margin-top:1px}
 .tag{display:inline-block;font-size:11.5px;font-weight:600;color:#fff;background:var(--good);border-radius:4px;padding:0 6px;margin-left:4px;vertical-align:1px;line-height:1.6}
+.tag.doing{background:var(--blue)}
 .wf .row-gap{grid-column:1/-1;height:4px}
 .wf .trk{position:relative;height:26px}
 .wf .bar{position:absolute;top:0;height:100%;border-radius:4px;cursor:default}
@@ -302,13 +303,13 @@ footer{font-size:13px;color:var(--ink2);margin-top:24px}
   var steps=[
     {l:'아무것도 안 하면',s:'광고 하루 7만 원, 지금 컨버전 그대로',v:3170,c:'var(--base)',d:'광고 하루 7만 원, 컨버전1 9.5%, 컨버전2 26%가 그대로일 때. 기존 월간 구독자 일부는 해지됩니다.'},
     {g:'제품',gs:'사용자 경험을 고쳐 컨버전1·컨버전2 올리기'},
-    {l:'+ 컨버전 개선',s:'컨버전1 9.5% → 12%, 컨버전2 26% → 30%',v:450,c:'var(--blue)',d:'하드 페이월 결과 적용, 하드 vs 소프트 2차, 체험 직후 해지 줄이기 등으로 목표치에 닿는다고 가정. 설치당 결제가 약 1.5배가 됩니다. 컨버전1 15%, 컨버전2 35%까지 가면 기여는 약 +$1,090.'},
+    {l:'+ 컨버전 개선',st:'진행 중',s:'컨버전1 9.5% → 12%, 컨버전2 26% → 30%',v:450,c:'var(--blue)',d:'하드 페이월 결과 적용, 하드 vs 소프트 2차, 체험 직후 해지 줄이기 등으로 목표치에 닿는다고 가정. 설치당 결제가 약 1.5배가 됩니다. 컨버전1 15%, 컨버전2 35%까지 가면 기여는 약 +$1,090.'},
     {l:'+ 가격 인상 테스트',s:'구독 가격 20~30% 올려 보기',v:90,c:'var(--blue)',d:'새 구독자 절반에게 25% 비싼 가격을 보여 준다고 가정. 늦게 시작해서 연내 효과는 작습니다.'},
     {g:'마케팅',gs:'효율을 지키며 채널과 타깃 넓히기'},
     {l:'+ 퍼포먼스 광고 2배',done:1,s:'한국·일본 메타 광고 하루 7만 → 14만 원',v:500,c:'var(--blue)',d:'이미 적용 완료. 한국·일본 광고 예산 2배.'},
-    {l:'+ Owned Media',s:'Threads·X, IG·TT 콘텐츠로 무료 유입 늘리기',v:300,c:'var(--blue)',d:'12월 오가닉 온보딩 약 2,000명 추가가 목표. 한국 11/16처럼 하루 531명 들어오는 날이 4~5번이면 됩니다.'},
+    {l:'+ Owned Media',st:'진행 중',s:'Threads·X, IG·TT 콘텐츠로 무료 유입 늘리기',v:300,c:'var(--blue)',d:'12월 오가닉 온보딩 약 2,000명 추가가 목표. 한국 11/16처럼 하루 531명 들어오는 날이 4~5번이면 됩니다.'},
     {t:1,l:'지금 계획 합계',v:4510,c:'var(--total)',d:'광고를 하루 14만 원으로 두면 12/31에 이 정도. 목표까지 $490 부족.'},
-    {l:'+ 광고 플랫폼·지역 확대',s:'안드로이드·영미권으로 넓혀 하루 20만 원까지',v:510,c:'var(--blue-l)',d:'한국·일본 iOS 밖으로 넓힙니다. 체험 1건당 6,000원을 넘지 않을 때만 계속. 목표까지 남는 몫을 채웁니다.'},
+    {l:'+ 광고 플랫폼·지역 확대',st:'진행 중',s:'안드로이드·영미권으로 넓혀 하루 20만 원까지',v:510,c:'var(--blue-l)',d:'한국·일본 iOS 밖으로 넓힙니다. 체험 1건당 6,000원을 넘지 않을 때만 계속. 목표까지 남는 몫을 채웁니다.'},
     {t:1,l:'광고 확대까지',v:5020,c:'var(--total)',d:'목표 $5,000을 겨우 넘습니다. 여유가 작아 체험 1건당 광고비 관리가 중요합니다.'}
     ];
   var wf=document.getElementById('wf'),acc=0,h='';
@@ -317,7 +318,7 @@ footer{font-size:13px;color:var(--ink2);margin-top:24px}
     var from,to;
     if(s.t){from=0;to=s.v;acc=s.v;}else if(i===0){from=0;to=s.v;acc=s.v;}else{from=acc;to=acc+s.v;acc=to;}
     if(s.t)h+='<div class="sep"></div>';
-    h+='<div class="lab'+(s.t?' row-total':'')+'"'+(s.t?' style="font-weight:700"':'')+'>'+s.l+(s.done?' <span class="tag">적용 완료</span>':'')+(s.s?'<small>'+s.s+'</small>':'')+'</div>'+
+    h+='<div class="lab'+(s.t?' row-total':'')+'"'+(s.t?' style="font-weight:700"':'')+'>'+s.l+(s.done?' <span class="tag">적용 완료</span>':'')+(s.st?' <span class="tag doing">'+s.st+'</span>':'')+(s.s?'<small>'+s.s+'</small>':'')+'</div>'+
        '<div class="trk"><div class="bar" data-i="'+i+'" style="left:'+(from/MAX*100)+'%;width:'+Math.max(.6,(to-from)/MAX*100)+'%;background:'+s.c+'"></div>'+
        '<div class="goal" style="left:'+(5000/MAX*100)+'%"></div></div>'+
        '<div class="val"'+(s.t?'':' style="font-weight:500"')+'>'+(s.t||i===0?usd(s.v):'+'+usd(s.v))+'</div>';
