@@ -10,8 +10,8 @@ h1{font-size:clamp(22px,3vw,30px);margin:.1em 0 .2em}
 h2{font-size:18px;margin:28px 0 8px}
 .meta{color:var(--mute);font-size:13px}
 .lead{font-size:16px;margin:10px 0 0;max-width:78ch}
-.hero{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;margin-top:18px}
-.subs{display:grid;gap:14px}
+.hero{display:grid;gap:14px;margin-top:18px}
+.subs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .hk{border-radius:14px;padding:18px 20px;background:var(--soft)}
 .hk.main{border:2px solid var(--acc)}
 .hk .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:9px;background:var(--acc);color:var(--bg)}
@@ -22,7 +22,8 @@ h2{font-size:18px;margin:28px 0 8px}
 .hk .d{font-size:15px;font-weight:700}
 .hk .g{font-size:13px;color:var(--mute);margin-top:2px}
 .hk svg{width:100%;display:block;margin-top:10px}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
+@media(max-width:760px){.subs{grid-template-columns:1fr}}
+.hk .mrrg{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:18px}
 .k{background:var(--soft);border-radius:12px;padding:14px 16px}
 .k .n{font-size:13px;color:var(--mute)}
@@ -117,7 +118,7 @@ details{margin-top:10px;color:var(--mute);font-size:13px}summary{cursor:pointer}
 const DATA={
  asOf:"2026-12-10 14:40 KST",
  source:"Mixpanel(DOOD 4061667) · MRR은 RevenueCat",
- lead:"지난주(12/3~9) Key Metric 컨버전1은 9.8%로 전 주보다 1.2%p 내려 목표 15%와 5.2%p 차이입니다. 컨버전2도 25.7%(-2.7%p)로 내려 종합 컨버전은 2.5%입니다. 설치가 늘어(+8%) 새 유료는 70건으로 전 주(69건)와 같았고, MRR은 $3,020입니다.",
+ lead:"MRR은 $3,020(12/10)으로 1주 전보다 $197 늘었지만, 12/31 $5,000까지 남은 21일 동안 하루 +$94가 필요한데 최근 7일 평균은 +$28입니다. 지난주(12/3~9) 컨버전1은 9.8%(-1.2%p), 컨버전2는 25.7%(-2.7%p)로 둘 다 내려 종합 컨버전은 2.5%입니다. 설치가 늘어(+8%) 새 유료는 70건으로 전 주(69건)와 같았습니다.",
  weeks:[
   {w:"10/22~28",spend:0,metaInst:0,inst:1475,trial:205,paid:136,cancel:255,renew:6},
   {w:"10/29~11/4",spend:388634,metaInst:456,inst:1301,trial:159,paid:86,cancel:123,renew:7},
@@ -134,7 +135,7 @@ const DATA={
   "설치는 광고 증액 뒤 2주째 늘었지만(+8%) 두 컨버전이 내려 새 유료는 제자리(70건). CPI는 이번 판에 비어 있음(Meta 연결 끊김)"
  ],
  why:[
-  {m:"★ 컨버전1 (설치→체험) · Key Metric",c:"11.0% → 9.8% (-1.2%p)",head:"주 후반 사흘 중 이틀(12/6·12/8)이 6%대로 빠졌고, 하이브리드 페이월이 나간 12/9에 12.2%로 돌아왔습니다.",
+  {m:"컨버전1 (설치→체험)",c:"11.0% → 9.8% (-1.2%p)",head:"주 후반 사흘 중 이틀(12/6·12/8)이 6%대로 빠졌고, 하이브리드 페이월이 나간 12/9에 12.2%로 돌아왔습니다.",
    chart:{type:"hbars",fmt:"pct",goal:.15,goalLabel:"목표 15%",items:[{l:"12/3 (목)",v:.122},{l:"12/4 (금)",v:.089},{l:"12/5 (토)",v:.140},{l:"12/6 (일)",v:.060,hl:1},{l:"12/7 (월)",v:.100},{l:"12/8 (화)",v:.063,hl:1},{l:"12/9 (수) 하이브리드",v:.122}]},
    causes:[{t:"확인",x:"12/6 설치 366·체험 22, 12/8 설치 350·체험 22. 설치는 평소 수준인데 체험만 적었음"},{t:"미확인",x:"12/6·12/8 하락 원인은 아직 모름. 하드 vs 소프트 실험 종료(12/7)·빌드 전환 시기와 겹침"},{t:"추정",x:"12/9 하이브리드 페이월 100% 출시와 한국어·일본어 언어 대응이 같은 시기라, 오르더라도 둘 중 무엇 효과인지 나누기 어려움. 싱크 준비 자료는 출시 후 이틀 17.1%(다른 집계 기준)"}],
    insight:"출시 첫날 숫자만으로는 아직 판단할 수 없습니다. 비교 기준은 실험 때 크레딧 1개 그룹 컨버전1 8.7%, 하드 12.1%(12/7 판독)입니다.",
@@ -159,8 +160,10 @@ const DATA={
    todo:"Meta 광고 커넥터 다시 로그인 후 CPI 채우기 · 광고 증액분의 체험 단가는 메타 광고 최적화 쪽 손익분기(약 7,000원)와 비교",
    s:"Mixpanel 일별 intro_completed, FFA 현재 상태(광고 결정), 광고 손익분기 메모(12/1)",links:[{t:"메타 광고 현황",u:"https://mikefarfaraway.github.io/ffa-boards/dood-ads-status/"}]}
  ],
- mrr:[{d:"11/2",v:1908},{d:"11/20",v:2678},{d:"11/25",v:2663},{d:"12/10",v:3020}],
- mrrNote:"RevenueCat · 12/10 09:18 KST · 목표 12/31 $5,000",
+ mrr:[{d:"11/2",v:1908},{d:"11/20",v:2609},{d:"11/25",v:2663},{d:"11/29",v:2705},{d:"11/30",v:2697},{d:"12/1",v:2741},{d:"12/2",v:2800},{d:"12/3",v:2823},{d:"12/6",v:2888},{d:"12/7",v:2901},{d:"12/8",v:2965},{d:"12/9",v:3009},{d:"12/10",v:3020}],
+ mrrPrev:{d:"12/3",v:2823},
+ mrrGoal:{v:5000,d:"12/31",daysLeft:21,needPerDay:94,pace7:28},
+ mrrNote:"출처: RevenueCat · 12/10 09:18 KST(MRR 데일리 기준값) · 11/20은 RevenueCat 기준 $2,609로 정정(Slack 공유값 $2,678)",
  dailyPaid:{start:"2026-11-13",v:[11,11,12,13,13,27,16,7,10,4,9,7,8,12,5,6,14,5,12,15,5,8,9,11,15,17,5,2],partialLast:true}
 };
 /* ===== 아래는 형식. 고치지 않는다 ===== */
@@ -196,9 +199,20 @@ function tile(n,key,fmt,isRate,goal,t,inv){const a=W.at(-1)[key],b=W.at(-2)[key]
  let d,cls;if(isRate){const pp=(a-b)*100;d=(pp>=0?'▲ ':'▼ ')+Math.abs(pp).toFixed(1)+'%p';cls=Math.abs(pp)<.5?'fl':pp>0?'up':'dn'}
  else{const r=(a-b)/b*100;d=(r>=0?'▲ ':'▼ ')+Math.abs(r).toFixed(0)+'%';cls=Math.abs(r)<3?'fl':(r>0)!=!!inv?'up':'dn'}
  return `<div class="k"><div class="n">${n}</div><div class="v">${fmt(a)}</div><div class="d ${cls}">${d} <span class="fl" style="font-weight:400">지난주 ${fmt(b)}</span></div>${spark(W.map(r=>r[key]).filter(v=>v!=null),goal)}<div class="t">${t}</div></div>`}
-const m=DATA.mrr,ma=m.at(-1).v;
-const mrrTile=`<div class="k"><div class="n">MRR</div><div class="v">$${ma.toLocaleString()}</div><div class="d ${ma>=m.at(-2).v?'up':'dn'}">${ma>=m.at(-2).v?'▲':'▼'} $${Math.abs(ma-m.at(-2).v).toLocaleString()} <span class="fl" style="font-weight:400">${m.at(-2).d} $${m.at(-2).v.toLocaleString()}</span></div>${spark(m.map(r=>r.v),5000)}<div class="t">${DATA.mrrNote}</div></div>`;
-function bigline(key,goal,label){const vals=W.map(r=>r[key]),w=520,h=150,pl=38,pr=72,pt=18,pb=22,mx=Math.max(goal,...vals)*1.15;
+const m=DATA.mrr,ma=m.at(-1).v,mp=DATA.mrrPrev||m.at(-2),mg=DATA.mrrGoal;
+function mrrline(){const w=760,h=180,pl=36,pr=130,pt=24,pb=22,mn=1500,toT=d=>{const[a,b]=d.split('/').map(Number);return Date.UTC(2026,a-1,b)};
+ const t0=toT(m[0].d),t1=toT(mg.d),mx=mg.v*1.04,x=t=>pl+(t-t0)/(t1-t0)*(w-pl-pr),y=v=>pt+(1-(v-mn)/(mx-mn))*(h-pt-pb);
+ const proj=Math.round(ma+mg.pace7*mg.daysLeft),lx=x(toT(m.at(-1).d)),ly=y(ma);
+ let g=`<svg viewBox="0 0 ${w} ${h}"><line x1="${pl}" x2="${x(t1)}" y1="${y(mg.v)}" y2="${y(mg.v)}" stroke="var(--up)" stroke-dasharray="5 4"/><text x="${x(t1)+6}" y="${y(mg.v)+4}" font-size="12" fill="var(--up)" font-weight="700">목표 $${mg.v.toLocaleString()}</text>`;
+ g+=`<line x1="${lx}" x2="${x(t1)}" y1="${ly}" y2="${y(proj)}" stroke="var(--mute)" stroke-width="2" stroke-dasharray="2 4"/><text x="${x(t1)+6}" y="${y(proj)+4}" font-size="11" fill="var(--mute)">지금 속도면 $${proj.toLocaleString()}</text>`;
+ g+=`<line x1="${x(t1)}" x2="${x(t1)}" y1="${pt}" y2="${h-pb}" stroke="currentColor" stroke-opacity=".2"/>`;
+ g+=`<polyline fill="none" stroke="var(--acc)" stroke-width="3" points="${m.map(r=>x(toT(r.d))+','+y(r.v)).join(' ')}"/>`;
+ m.forEach((r,i)=>{const last=i==m.length-1,lab=last||i==0||i==1||r.d==mp.d;g+=`<circle cx="${x(toT(r.d))}" cy="${y(r.v)}" r="${last?6:3.5}" fill="var(--acc)"><title>${r.d} $${r.v.toLocaleString()}</title></circle>`;
+  if(lab)g+=`<text x="${x(toT(r.d))}" y="${y(r.v)-10}" font-size="${last?14:11}" font-weight="${last?800:600}" text-anchor="middle" fill="currentColor">$${r.v.toLocaleString()}</text><text x="${x(toT(r.d))}" y="${h-4}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">${r.d}</text>`});
+ g+=`<text x="${x(t1)}" y="${h-4}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">${mg.d}</text>`;
+ return g+'</svg>'}
+const mrrHero=`<div class="hk main"><span class="badge">KEY METRIC</span><div class="n">MRR (월 반복 매출)</div><div class="mrrg"><div class="v">$${ma.toLocaleString()}</div><div class="d ${ma>=mp.v?'up':'dn'}">${ma>=mp.v?'▲':'▼'} $${Math.abs(ma-mp.v).toLocaleString()} <span class="fl" style="font-weight:400">1주 전(${mp.d}) $${mp.v.toLocaleString()}</span></div></div><div class="g">${mg.d} 목표 $${mg.v.toLocaleString()}까지 <b>$${(mg.v-ma).toLocaleString()}</b> · 남은 ${mg.daysLeft}일, 하루 <b>+$${mg.needPerDay}</b> 필요 · 최근 7일 평균 +$${mg.pace7}/일 (필요 속도의 <b>${(mg.pace7/mg.needPerDay).toFixed(1)}배</b>)</div>${mrrline()}<div class="g">${DATA.mrrNote}</div></div>`;
+function bigline(key,goal,label){const vals=W.map(r=>r[key]),w=420,h=150,pl=28,pr=62,pt=18,pb=22,mx=Math.max(goal,...vals)*1.15;
  const x=i=>pl+i/(vals.length-1)*(w-pl-pr),y=v=>pt+(1-v/mx)*(h-pt-pb);
  let g=`<svg viewBox="0 0 ${w} ${h}"><line x1="${pl}" x2="${w-pr}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--up)" stroke-dasharray="5 4"/><text x="${w-pr+4}" y="${y(goal)+4}" font-size="12" fill="var(--up)" font-weight="700">${label}</text>`;
  g+=`<polyline fill="none" stroke="var(--acc)" stroke-width="3" points="${vals.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
@@ -206,8 +220,8 @@ function bigline(key,goal,label){const vals=W.map(r=>r[key]),w=520,h=150,pl=38,p
  return g+'</svg>'}
 function hk(cls,badge,n,key,goal,gl,note){const a=W.at(-1)[key],b=W.at(-2)[key],pp=(a-b)*100;
  return `<div class="hk ${cls}"><span class="badge ${cls=='main'?'':'sub'}">${badge}</span><div class="n">${n}</div><div class="v">${pct(a)}</div><div class="d ${pp>0?'up':'dn'}">${pp>0?'▲':'▼'} ${Math.abs(pp).toFixed(1)}%p <span class="fl" style="font-weight:400">지난주 ${pct(b)}</span></div><div class="g">목표 ${(goal*100).toFixed(0)}%까지 ${((goal-a)*100).toFixed(1)}%p · ${note}</div>${bigline(key,goal,gl)}</div>`}
-$('hero').innerHTML=hk('main','KEY METRIC','컨버전1 (설치→체험)','c1',.15,'목표 15%','주 체험 시작 ÷ 주 설치')+`<div class="subs">${hk('subk','보조 지표 1','컨버전2 (체험→결제)','c2',.35,'목표 35%','근사치: 결제 ÷ (결제+체험 해지)')}${hk('subk','보조 지표 2','종합 컨버전 (설치→유료)','tot',.05,'목표 5%','컨버전1 × 컨버전2')}</div>`;
-$('tiles').innerHTML=mrrTile+
+$('hero').innerHTML=mrrHero+`<div class="subs">${hk('subk','컨버전','컨버전1 (설치→체험)','c1',.15,'목표 15%','주 체험 시작 ÷ 주 설치')}${hk('subk','컨버전','컨버전2 (체험→결제)','c2',.35,'목표 35%','근사치: 결제 ÷ (결제+체험 해지)')}${hk('subk','컨버전','종합 컨버전 (설치→유료)','tot',.05,'목표 5%','컨버전1 × 컨버전2')}</div>`;
+$('tiles').innerHTML=
  tile('새 유료결제 (주)','paid',v=>Math.round(v)+'건',false,0,`하루 평균 ${W.at(-1).pd.toFixed(1)}건`)+
  (W.at(-1).cpi!=null&&W.at(-2).cpi!=null?tile('CPI (Meta 설치당 광고비)','cpi',v=>'₩'+Math.round(v).toLocaleString(),false,0,'Meta 광고비 ÷ Meta 집계 설치 · 낮을수록 좋음',true):`<div class="k"><div class="n">CPI (Meta 설치당 광고비)</div><div class="v fl">—</div><div class="t">이번 주 Meta 광고 데이터 없음 (커넥터 재로그인 필요)</div></div>`)+
  tile('설치 (주)','inst',v=>v.toLocaleString(),false,0,'intro_completed 기준')+
