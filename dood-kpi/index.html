@@ -23,6 +23,7 @@ h2{font-size:18px;margin:28px 0 8px}
 .hk .g{font-size:13px;color:var(--mute);margin-top:2px}
 .hk svg{width:100%;display:block;margin-top:10px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
+.hk .cn{margin:6px 0 4px;padding-left:18px;font-size:14px;line-height:1.55}.hk .cn li{margin:2px 0}.hk .cn b{font-weight:700}
 .hk .mrrg{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:18px}
 .k{background:var(--soft);border-radius:12px;padding:14px 16px}
@@ -162,6 +163,19 @@ const DATA={
  ],
  mrr:[{d:"11/2",v:1908},{d:"11/20",v:2609},{d:"11/25",v:2663},{d:"11/29",v:2705},{d:"11/30",v:2697},{d:"12/1",v:2741},{d:"12/2",v:2800},{d:"12/3",v:2823},{d:"12/6",v:2888},{d:"12/7",v:2901},{d:"12/8",v:2965},{d:"12/9",v:3009},{d:"12/10",v:3020}],
  mrrPrev:{d:"12/3",v:2823},
+ cardNotes:{
+  mrr:["11/2→11/20: 하루 약 **+$39**로 빠르게 증가","11/20→12/3: 하루 약 **+$16**으로 둔화",
+       "12/3→12/10: 하루 약 **+$28**로 다시 오름. 다만 목표까지 필요한 속도는 하루 **+$94**(3.4배)라 지금 속도면 12/31 약 $3,608 (추정)"],
+  tot:["10/29~11/4 **5.0%**가 정점, 이후 계속 하락",
+       "11/12~18은 **컨버전1** 하락(8.7%), 11/19~25부터는 **컨버전2** 하락(30% 아래)이 끌어내림",
+       "12/3~9는 두 컨버전이 **같이** 내려 2.5%로 최저"],
+  c1:["11/12~18 **8.7%**: 설치가 2,414로 급증했는데 체험은 209로 비슷해 비율이 내려감(설치 급증 원인 미확인)",
+      "11/19~12/2 11% 안팎으로 회복",
+      "12/3~9 9.8%: **12/6·12/8 하루 6%대**로 빠짐(원인 미확인). 12/9 하이브리드 페이월 출시일엔 12.2%"],
+  c2:["10/29~11/18 37~41%로 목표 35% 위 유지",
+      "11/19~25부터 **30% 아래**로 떨어져 3주째 하락",
+      "체험 시작 30분 안에 해지하는 사람이 **31%**(12/10 분석). 하드 페이월 그룹 즉시 해지 38% vs 소프트 24%라 실험 기간 평균이 눌렸을 수 있음(추정)"]
+ },
  mrrGoal:{v:5000,d:"12/31",daysLeft:21,needPerDay:94,pace7:28},
  mrrNote:"출처: RevenueCat · 12/10 09:18 KST(MRR 데일리 기준값) · 11/20은 RevenueCat 기준 $2,609로 정정(Slack 공유값 $2,678)",
  dailyPaid:{start:"2026-11-13",v:[11,11,12,13,13,27,16,7,10,4,9,7,8,12,5,6,14,5,12,15,5,8,9,11,15,17,5,2],partialLast:true}
@@ -199,6 +213,7 @@ function tile(n,key,fmt,isRate,goal,t,inv){const a=W.at(-1)[key],b=W.at(-2)[key]
  let d,cls;if(isRate){const pp=(a-b)*100;d=(pp>=0?'▲ ':'▼ ')+Math.abs(pp).toFixed(1)+'%p';cls=Math.abs(pp)<.5?'fl':pp>0?'up':'dn'}
  else{const r=(a-b)/b*100;d=(r>=0?'▲ ':'▼ ')+Math.abs(r).toFixed(0)+'%';cls=Math.abs(r)<3?'fl':(r>0)!=!!inv?'up':'dn'}
  return `<div class="k"><div class="n">${n}</div><div class="v">${fmt(a)}</div><div class="d ${cls}">${d} <span class="fl" style="font-weight:400">지난주 ${fmt(b)}</span></div>${spark(W.map(r=>r[key]).filter(v=>v!=null),goal)}<div class="t">${t}</div></div>`}
+const notes=k=>{const a=(DATA.cardNotes||{})[k]||[];return a.length?`<ul class="cn">${a.map(t=>`<li>${esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</li>`).join('')}</ul>`:''};
 const m=DATA.mrr,ma=m.at(-1).v,mp=DATA.mrrPrev||m.at(-2),mg=DATA.mrrGoal;
 function mrrline(){const w=440,h=150,pl=30,pr=104,pt=24,pb=22,mn=1500,toT=d=>{const[a,b]=d.split('/').map(Number);return Date.UTC(2026,a-1,b)};
  const t0=toT(m[0].d),t1=toT(mg.d),mx=mg.v*1.04,x=t=>pl+(t-t0)/(t1-t0)*(w-pl-pr),y=v=>pt+(1-(v-mn)/(mx-mn))*(h-pt-pb);
@@ -211,7 +226,7 @@ function mrrline(){const w=440,h=150,pl=30,pr=104,pt=24,pb=22,mn=1500,toT=d=>{co
   if(lab)g+=`<text x="${x(toT(r.d))}" y="${y(r.v)-10}" font-size="${last?14:11}" font-weight="${last?800:600}" text-anchor="middle" fill="currentColor">$${r.v.toLocaleString()}</text><text x="${x(toT(r.d))}" y="${h-4}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">${r.d}</text>`});
  g+=`<text x="${x(t1)}" y="${h-4}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">${mg.d}</text>`;
  return g+'</svg>'}
-const mrrHero=`<div class="hk subk main"><span class="badge">KEY METRIC</span><div class="n">MRR (월 반복 매출)</div><div class="mrrg"><div class="v">$${ma.toLocaleString()}</div><div class="d ${ma>=mp.v?'up':'dn'}">${ma>=mp.v?'▲':'▼'} $${Math.abs(ma-mp.v).toLocaleString()} <span class="fl" style="font-weight:400">1주 전(${mp.d}) $${mp.v.toLocaleString()}</span></div></div><div class="g">${mg.d} 목표 $${mg.v.toLocaleString()}까지 <b>$${(mg.v-ma).toLocaleString()}</b> · 남은 ${mg.daysLeft}일, 하루 <b>+$${mg.needPerDay}</b> 필요 · 최근 7일 평균 +$${mg.pace7}/일 (필요 속도의 <b>${(mg.pace7/mg.needPerDay).toFixed(1)}배</b>)</div>${mrrline()}<div class="g">${DATA.mrrNote}</div></div>`;
+const mrrHero=`<div class="hk subk main"><span class="badge">KEY METRIC</span><div class="n">MRR (월 반복 매출)</div><div class="mrrg"><div class="v">$${ma.toLocaleString()}</div><div class="d ${ma>=mp.v?'up':'dn'}">${ma>=mp.v?'▲':'▼'} $${Math.abs(ma-mp.v).toLocaleString()} <span class="fl" style="font-weight:400">1주 전(${mp.d}) $${mp.v.toLocaleString()}</span></div></div>${mrrline()}${notes('mrr')}<div class="g">${DATA.mrrNote}</div></div>`;
 function bigline(key,goal,label){const vals=W.map(r=>r[key]),w=420,h=150,pl=28,pr=62,pt=18,pb=22,mx=Math.max(goal,...vals)*1.15;
  const x=i=>pl+i/(vals.length-1)*(w-pl-pr),y=v=>pt+(1-v/mx)*(h-pt-pb);
  let g=`<svg viewBox="0 0 ${w} ${h}"><line x1="${pl}" x2="${w-pr}" y1="${y(goal)}" y2="${y(goal)}" stroke="var(--up)" stroke-dasharray="5 4"/><text x="${w-pr+4}" y="${y(goal)+4}" font-size="12" fill="var(--up)" font-weight="700">${label}</text>`;
@@ -219,7 +234,7 @@ function bigline(key,goal,label){const vals=W.map(r=>r[key]),w=420,h=150,pl=28,p
  vals.forEach((v,i)=>{const last=i==vals.length-1;g+=`<circle cx="${x(i)}" cy="${y(v)}" r="${last?6:4}" fill="var(--acc)"/><text x="${x(i)}" y="${y(v)-10}" font-size="${last?14:12}" font-weight="${last?800:600}" text-anchor="middle" fill="currentColor">${(v*100).toFixed(1)}%</text><text x="${x(i)}" y="${h-4}" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">${esc(W[i].w)}</text>`});
  return g+'</svg>'}
 function hk(cls,badge,n,key,goal,gl,note){const a=W.at(-1)[key],b=W.at(-2)[key],pp=(a-b)*100;
- return `<div class="hk ${cls}"><span class="badge ${cls=='main'?'':'sub'}">${badge}</span><div class="n">${n}</div><div class="v">${pct(a)}</div><div class="d ${pp>0?'up':'dn'}">${pp>0?'▲':'▼'} ${Math.abs(pp).toFixed(1)}%p <span class="fl" style="font-weight:400">지난주 ${pct(b)}</span></div><div class="g">목표 ${(goal*100).toFixed(0)}%까지 ${((goal-a)*100).toFixed(1)}%p · ${note}</div>${bigline(key,goal,gl)}</div>`}
+ return `<div class="hk ${cls}"><span class="badge ${cls=='main'?'':'sub'}">${badge}</span><div class="n">${n}</div><div class="v">${pct(a)}</div><div class="d ${pp>0?'up':'dn'}">${pp>0?'▲':'▼'} ${Math.abs(pp).toFixed(1)}%p <span class="fl" style="font-weight:400">지난주 ${pct(b)}</span></div>${bigline(key,goal,gl)}${notes(key)}<div class="g">${note}</div></div>`}
 $('hero').innerHTML=mrrHero+hk('subk','컨버전','종합 컨버전 (설치→유료)','tot',.05,'목표 5%','컨버전1 × 컨버전2')+hk('subk','컨버전','컨버전1 (설치→체험)','c1',.15,'목표 15%','주 체험 시작 ÷ 주 설치')+hk('subk','컨버전','컨버전2 (체험→결제)','c2',.35,'목표 35%','근사치: 결제 ÷ (결제+체험 해지)');
 $('tiles').innerHTML=
  tile('새 유료결제 (주)','paid',v=>Math.round(v)+'건',false,0,`하루 평균 ${W.at(-1).pd.toFixed(1)}건`)+
