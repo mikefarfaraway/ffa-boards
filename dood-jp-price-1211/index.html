@@ -33,6 +33,7 @@ tr.dood td:first-child{color:var(--dood);font-weight:700}
 details{margin-top:14px;font-size:13px;color:var(--sub)}
 summary{cursor:pointer;color:var(--ink)}
 a{color:var(--dood)}
+table.pt td:nth-child(6),table.pt td:nth-child(10),table.ct td:nth-child(2){font-weight:700}
 td a.app{color:inherit;text-decoration:underline;text-decoration-color:#c4cad3;text-underline-offset:3px}
 .st{display:block;font-size:11px;color:var(--sub)}
 .st a{color:var(--sub)}
@@ -53,7 +54,7 @@ td a.app{color:inherit;text-decoration:underline;text-decoration-color:#c4cad3;t
 
 <h2>나라별 가격표</h2>
 <div class="scroll">
-<table>
+<table class="pt">
 <tr>
 <th rowspan="2">앱</th><th rowspan="2">종류</th>
 <th class="grp sep" colspan="4">월간 플랜</th>
@@ -142,7 +143,7 @@ td a.app{color:inherit;text-decoration:underline;text-decoration-color:#c4cad3;t
 
 <h2>DOOD 일본 월간 가격 후보 (추정)</h2>
 <div class="scroll">
-<table style="min-width:0;max-width:680px">
+<table class="ct" style="min-width:0;max-width:680px">
 <tr><th>일본 월간</th><th>한국 대비</th><th>어떤 앱과 비슷한가</th><th>같은 수입에 필요한 컨버전1</th></tr>
 <tr><td>¥790 (지금)</td><td class="up">+11%</td><td style="text-align:left">비교한 앱 중 유일하게 한국보다 비쌈</td><td>5.4% (현재)</td></tr>
 <tr><td>¥710</td><td>0%</td><td style="text-align:left">Day One·1 Second Everyday (나라별 같은 값)</td><td>6.0% 이상</td></tr>
